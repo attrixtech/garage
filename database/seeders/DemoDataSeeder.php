@@ -49,14 +49,14 @@ class DemoDataSeeder extends Seeder
     {
         // 1. Company
         $company = Company::create([
-            'name' => 'ABC Automobile Care & Service Centre',
-            'legal_name' => 'ABC Auto Care Solutions Pvt. Ltd.',
+            'name' => 'thrumble.garage',
+            'legal_name' => 'thrumble.garage',
             'registration_number' => 'U50200MH2021PTC368945',
             'gstin' => '27AABCU9603R1ZM',
             'pan_number' => 'AABCU9603R',
-            'email' => 'info@abcautocare.com',
+            'email' => 'info@thrumble.garage',
             'phone' => '+91 98200 12345',
-            'website' => 'https://www.abcautocare.com',
+            'website' => 'https://thrumble.garage',
             'address' => 'Plot 42, Sector 18, Automotive Zone',
             'city' => 'Mumbai',
             'state' => 'Maharashtra',
@@ -64,7 +64,7 @@ class DemoDataSeeder extends Seeder
             'country' => 'India',
             'currency' => 'INR',
             'currency_symbol' => '₹',
-            'invoice_prefix' => 'ABC-',
+            'invoice_prefix' => 'TG-',
             'settings' => [
                 'tax_type' => 'GST',
                 'cgst_default' => 9.00,
@@ -80,7 +80,7 @@ class DemoDataSeeder extends Seeder
             'name' => 'Downtown Central Workshop',
             'code' => 'DOWNTOWN-01',
             'phone' => '+91 98200 12346',
-            'email' => 'downtown@abcautocare.com',
+            'email' => 'downtown@thrumble.garage',
             'address' => 'Plot 42, Sector 18, Industrial Estate',
             'city' => 'Mumbai',
             'state' => 'Maharashtra',
@@ -94,7 +94,7 @@ class DemoDataSeeder extends Seeder
             'name' => 'Highway Express Hub',
             'code' => 'HIGHWAY-02',
             'phone' => '+91 98200 12347',
-            'email' => 'highway@abcautocare.com',
+            'email' => 'highway@thrumble.garage',
             'address' => 'Service Road, Near Toll Plaza, NH-48',
             'city' => 'Navi Mumbai',
             'state' => 'Maharashtra',
@@ -135,7 +135,7 @@ class DemoDataSeeder extends Seeder
         $usersData = [
             [
                 'name' => 'Rajesh Sharma (Admin)',
-                'email' => 'admin@automobile.com',
+                'email' => 'admin@thrumble.garage',
                 'phone' => '+91 98111 00001',
                 'role_id' => $adminRole->id,
                 'designation' => 'Managing Director & Chief Engineer',
@@ -144,7 +144,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Vikram Patil (Manager)',
-                'email' => 'manager@automobile.com',
+                'email' => 'manager@thrumble.garage',
                 'phone' => '+91 98111 00002',
                 'role_id' => $managerRole->id,
                 'designation' => 'Workshop General Manager',
@@ -153,7 +153,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Amit Verma (Lead Advisor)',
-                'email' => 'advisor@automobile.com',
+                'email' => 'advisor@thrumble.garage',
                 'phone' => '+91 98111 00003',
                 'role_id' => $advisorRole->id,
                 'designation' => 'Senior Service Advisor',
@@ -162,7 +162,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Pooja Nair (Service Advisor)',
-                'email' => 'advisor2@automobile.com',
+                'email' => 'advisor2@thrumble.garage',
                 'phone' => '+91 98111 00004',
                 'role_id' => $advisorRole->id,
                 'designation' => 'Customer Relations & Service Advisor',
@@ -171,7 +171,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Suresh Kumar (Lead Mechanic)',
-                'email' => 'mechanic@automobile.com',
+                'email' => 'mechanic@thrumble.garage',
                 'phone' => '+91 98111 00005',
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Master Technician & Lead Mechanic',
@@ -180,7 +180,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Dinesh Patel (Senior Technician)',
-                'email' => 'tech1@automobile.com',
+                'email' => 'tech1@thrumble.garage',
                 'phone' => '+91 98111 00006',
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Powertrain & Engine Specialist',
@@ -189,7 +189,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Sunil Rao (Electrical & EV Tech)',
-                'email' => 'tech2@automobile.com',
+                'email' => 'tech2@thrumble.garage',
                 'phone' => '+91 98111 00007',
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Certified High-Voltage EV Technician',
@@ -198,7 +198,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Deepak Yadav (Suspension & Brakes)',
-                'email' => 'tech3@automobile.com',
+                'email' => 'tech3@thrumble.garage',
                 'phone' => '+91 98111 00008',
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Chassis & Alignment Specialist',
@@ -207,7 +207,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Manoj Gupta (Inventory Manager)',
-                'email' => 'inventory@automobile.com',
+                'email' => 'inventory@thrumble.garage',
                 'phone' => '+91 98111 00009',
                 'role_id' => $invRole->id,
                 'designation' => 'Spare Parts & Stores Manager',
@@ -216,7 +216,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'name' => 'Sneha Kulkarni (Accountant)',
-                'email' => 'accountant@automobile.com',
+                'email' => 'accountant@thrumble.garage',
                 'phone' => '+91 98111 00010',
                 'role_id' => $acctRole->id,
                 'designation' => 'Financial Controller & Chief Accountant',
@@ -497,7 +497,7 @@ class DemoDataSeeder extends Seeder
                     'unit_cost' => $cost,
                     'balance_after' => $stock,
                     'remarks' => 'Opening stock valuation',
-                    'created_by' => $users['inventory@automobile.com']->id,
+                    'created_by' => $users['inventory@thrumble.garage']->id,
                 ]);
 
                 $spareParts[] = $part;
@@ -591,12 +591,12 @@ class DemoDataSeeder extends Seeder
             'delivered'
         ];
 
-        $advisors = [$users['advisor@automobile.com'], $users['advisor2@automobile.com']];
+        $advisors = [$users['advisor@thrumble.garage'], $users['advisor2@thrumble.garage']];
         $mechanics = [
-            $users['mechanic@automobile.com'],
-            $users['tech1@automobile.com'],
-            $users['tech2@automobile.com'],
-            $users['tech3@automobile.com']
+            $users['mechanic@thrumble.garage'],
+            $users['tech1@thrumble.garage'],
+            $users['tech2@thrumble.garage'],
+            $users['tech3@thrumble.garage']
         ];
 
         $jobCards = [];
@@ -744,7 +744,7 @@ class DemoDataSeeder extends Seeder
             if (in_array($status, ['quality_check', 'ready_for_delivery', 'delivered'])) {
                 QualityInspection::create([
                     'job_card_id' => $jc->id,
-                    'inspector_id' => $users['manager@automobile.com']->id,
+                    'inspector_id' => $users['manager@thrumble.garage']->id,
                     'road_test_done' => true,
                     'engine_sound_ok' => true,
                     'brake_test_ok' => true,
@@ -799,9 +799,9 @@ class DemoDataSeeder extends Seeder
                 'paid_amount' => $isPaid ? $grand : 0.00,
                 'balance_due' => $isPaid ? 0.00 : $grand,
                 'payment_status' => $isPaid ? 'paid' : 'unpaid',
-                'notes' => 'Thank you for choosing ABC Automobile Care!',
+                'notes' => 'Thank you for choosing thrumble.garage!',
                 'terms_and_conditions' => '1. All parts carry standard manufacturer warranty.' . "\n" . '2. Labour warranted for 30 days or 1,000 km.',
-                'created_by' => $users['accountant@automobile.com']->id,
+                'created_by' => $users['accountant@thrumble.garage']->id,
             ]);
 
             InvoiceItem::create([
@@ -843,7 +843,7 @@ class DemoDataSeeder extends Seeder
                     'payment_method' => ['upi', 'card', 'cash'][$i % 3],
                     'transaction_reference' => 'TXN-UPI-' . rand(10000000, 99999999),
                     'notes' => 'Full payment received at delivery counter.',
-                    'received_by' => $users['accountant@automobile.com']->id,
+                    'received_by' => $users['accountant@thrumble.garage']->id,
                 ]);
             }
         }
@@ -924,15 +924,15 @@ class DemoDataSeeder extends Seeder
                 'payment_method' => 'bank_transfer',
                 'payee' => 'Vendor / Utility Authority',
                 'description' => 'Regular operational expense for workshop maintenance.',
-                'approved_by' => $users['manager@automobile.com']->id,
+                'approved_by' => $users['manager@thrumble.garage']->id,
             ]);
         }
 
         // 21. System Settings
-        SystemSetting::set('company_name', 'ABC Automobile Care & Service Centre', $mainBranch->id);
+        SystemSetting::set('company_name', 'thrumble.garage', $mainBranch->id);
         SystemSetting::set('default_tax_rate', '18', $mainBranch->id);
         SystemSetting::set('currency_symbol', '₹', $mainBranch->id);
-        SystemSetting::set('invoice_footer_note', 'Thank you for choosing ABC Automobile Care! Drive Safe.', $mainBranch->id);
+        SystemSetting::set('invoice_footer_note', 'Thank you for choosing thrumble.garage! Drive Safe.', $mainBranch->id);
     }
 }
 

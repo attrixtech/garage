@@ -1,12 +1,12 @@
-# WebotApp-AutoERP 🚗⚙️
-### Automobile Garage & Workshop Management ERP Suite
+# thrumble.garage 🚗⚙️
+### Garage & Workshop Management ERP Suite
 **Production-Ready Enterprise Software for Multi-Brand Garages, Two/Four-Wheeler Workshops & Dealerships**
 
 ---
 
 ## 📌 Overview
 
-**WebotApp-AutoERP** is a full-featured, enterprise-grade Automobile Workshop Management ERP built with **Laravel 11**, **PHP 8.4**, and **MySQL**. It covers the complete lifecycle of vehicle maintenance operations: from online appointment booking and 360° vehicle check-in to automated job cards, live floor lift Kanban monitoring, transaction-safe inventory ledgers, multi-point quality checks, gate passes, and Indian GST tax invoicing.
+**thrumble.garage** is a full-featured, enterprise-grade Garage & Workshop Management ERP built with **Laravel**, **PHP 8.2+**, and **MySQL**. It covers the complete lifecycle of vehicle maintenance operations: from online appointment booking and 360° vehicle check-in to automated job cards, live floor lift Kanban monitoring, transaction-safe inventory ledgers, multi-point quality checks, gate passes, and Indian GST tax invoicing.
 
 ---
 
@@ -62,12 +62,12 @@ A 1-click login quick-bar is provided on the login page:
 
 | Role | Email | Password | Primary Scope |
 |---|---|---|---|
-| **Workshop Admin** | `admin@automobile.com` | `password` | Complete access, RBAC, settings |
-| **Workshop Manager** | `manager@automobile.com` | `password` | Operations, bay assignment, approvals |
-| **Service Advisor** | `advisor@automobile.com` | `password` | Check-in, estimates, job cards, CRM |
-| **Lead Mechanic** | `mechanic@automobile.com` | `password` | Work orders, parts request, QC |
-| **Inventory Manager**| `inventory@automobile.com`| `password` | Spare parts, stock ledgers, POs |
-| **Accountant** | `accountant@automobile.com`| `password` | Invoicing, payments, GST reports |
+| **Workshop Admin** | `admin@thrumble.garage` | `password` | Complete access, RBAC, settings |
+| **Workshop Manager** | `manager@thrumble.garage` | `password` | Operations, bay assignment, approvals |
+| **Service Advisor** | `advisor@thrumble.garage` | `password` | Check-in, estimates, job cards, CRM |
+| **Lead Mechanic** | `mechanic@thrumble.garage` | `password` | Work orders, parts request, QC |
+| **Inventory Manager**| `inventory@thrumble.garage`| `password` | Spare parts, stock ledgers, POs |
+| **Accountant** | `accountant@thrumble.garage`| `password` | Invoicing, payments, GST reports |
 
 ---
 
@@ -75,8 +75,8 @@ A 1-click login quick-bar is provided on the login page:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/webotapp-academy/WebotApp-AutoERP.git
-cd WebotApp-AutoERP
+git clone <repository-url>
+cd garage
 
 # 2. Install PHP & Node dependencies
 composer install
@@ -88,7 +88,7 @@ cp .env.example .env
 php artisan key:generate
 
 # Configure database credentials in .env:
-# DB_DATABASE=automobile_erp
+# DB_DATABASE=thrumble_garage
 # DB_USERNAME=root
 # DB_PASSWORD=
 
@@ -119,6 +119,13 @@ Includes tests for:
 
 ---
 
+## 🤝 Credits
+
+- **Development:** [Attrix Technologies](https://www.attrixtech.com)
+- **Marketing:** [Infusionn Pvt. Ltd.](https://www.infusionn.in)
+
+---
+
 ## 📄 License
 
-The WebotApp-AutoERP software is open-sourced under the [MIT license](LICENSE).
+The **thrumble.garage** software is open-sourced under the [MIT license](LICENSE).

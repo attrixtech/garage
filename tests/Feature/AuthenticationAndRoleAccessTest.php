@@ -14,12 +14,12 @@ class AuthenticationAndRoleAccessTest extends TestCase
     public function test_all_demo_users_can_authenticate_and_access_dashboard(): void
     {
         $demoUsers = [
-            'admin@automobile.com' => 'admin',
-            'manager@automobile.com' => 'manager',
-            'advisor@automobile.com' => 'service_advisor',
-            'mechanic@automobile.com' => 'mechanic',
-            'inventory@automobile.com' => 'inventory_manager',
-            'accountant@automobile.com' => 'accountant',
+            'admin@thrumble.garage' => 'admin',
+            'manager@thrumble.garage' => 'manager',
+            'advisor@thrumble.garage' => 'service_advisor',
+            'mechanic@thrumble.garage' => 'mechanic',
+            'inventory@thrumble.garage' => 'inventory_manager',
+            'accountant@thrumble.garage' => 'accountant',
         ];
 
         foreach ($demoUsers as $email => $roleName) {
@@ -47,7 +47,7 @@ class AuthenticationAndRoleAccessTest extends TestCase
     public function test_each_role_sees_tailored_role_specific_dashboard(): void
     {
         // 1. Mechanic
-        $mechanic = User::where('email', 'mechanic@automobile.com')->first();
+        $mechanic = User::where('email', 'mechanic@thrumble.garage')->first();
         $this->actingAs($mechanic);
         $resMech = $this->get('/dashboard');
         $resMech->assertStatus(200);
@@ -56,7 +56,7 @@ class AuthenticationAndRoleAccessTest extends TestCase
         $resMech->assertDontSee('GST Output Tax Breakdown');
 
         // 2. Inventory Manager
-        $inventory = User::where('email', 'inventory@automobile.com')->first();
+        $inventory = User::where('email', 'inventory@thrumble.garage')->first();
         $this->actingAs($inventory);
         $resInv = $this->get('/dashboard');
         $resInv->assertStatus(200);
@@ -65,7 +65,7 @@ class AuthenticationAndRoleAccessTest extends TestCase
         $resInv->assertDontSee('Mechanic Workbench');
 
         // 3. Accountant
-        $accountant = User::where('email', 'accountant@automobile.com')->first();
+        $accountant = User::where('email', 'accountant@thrumble.garage')->first();
         $this->actingAs($accountant);
         $resAcct = $this->get('/dashboard');
         $resAcct->assertStatus(200);
@@ -74,7 +74,7 @@ class AuthenticationAndRoleAccessTest extends TestCase
         $resAcct->assertDontSee('Mechanic Workbench');
 
         // 4. Service Advisor
-        $advisor = User::where('email', 'advisor@automobile.com')->first();
+        $advisor = User::where('email', 'advisor@thrumble.garage')->first();
         $this->actingAs($advisor);
         $resAdv = $this->get('/dashboard');
         $resAdv->assertStatus(200);
@@ -83,7 +83,7 @@ class AuthenticationAndRoleAccessTest extends TestCase
         $resAdv->assertDontSee('Critical Low Stock Items');
 
         // 5. Admin
-        $admin = User::where('email', 'admin@automobile.com')->first();
+        $admin = User::where('email', 'admin@thrumble.garage')->first();
         $this->actingAs($admin);
         $resAdmin = $this->get('/dashboard');
         $resAdmin->assertStatus(200);
@@ -93,7 +93,7 @@ class AuthenticationAndRoleAccessTest extends TestCase
 
     public function test_key_erp_modules_render_successfully(): void
     {
-        $admin = User::where('email', 'admin@automobile.com')->first();
+        $admin = User::where('email', 'admin@thrumble.garage')->first();
         $this->actingAs($admin);
 
         $routesToTest = [

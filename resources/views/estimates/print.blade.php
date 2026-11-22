@@ -28,7 +28,7 @@
 
     <div class="header">
         <div>
-            <div class="title">ABC Automobile Care & Service Centre</div>
+            <div class="title">thrumble.garage</div>
             <div class="subtitle">Official Repair Estimate & Quotation</div>
             <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Plot 42, Sector 18, Automotive Zone, Mumbai • GSTIN: 27AABCU9603R1ZM</div>
         </div>
@@ -110,7 +110,7 @@
         </div>
         <div class="sig-box" style="text-align: right;">
             Authorized Service Advisor Signature
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">ABC Automobile Care & Service Centre</div>
+            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">thrumble.garage</div>
         </div>
     </div>
 </body>

@@ -33,8 +33,8 @@
         <!-- Top Header -->
         <div class="header">
             <div>
-                <div class="comp-title">{{ $invoice->company->name ?? 'ABC Automobile Care & Service Centre' }}</div>
-                <div style="font-size: 10px; color: #475569;">{{ $invoice->company->legal_name ?? 'ABC Auto Care Solutions Pvt Ltd' }}</div>
+                <div class="comp-title">{{ $invoice->company->name ?? 'thrumble.garage' }}</div>
+                <div style="font-size: 10px; color: #475569;">{{ $invoice->company->legal_name ?? 'thrumble.garage' }}</div>
                 <div style="font-size: 10px; margin-top: 2px;">{{ $invoice->company->address ?? 'Plot 42, Sector 18, Automotive Zone' }}, {{ $invoice->company->city ?? 'Mumbai' }}, {{ $invoice->company->state ?? 'Maharashtra' }} - {{ $invoice->company->postal_code ?? '400705' }}</div>
                 <div style="font-size: 10px; font-weight: bold; margin-top: 2px; font-family: monospace;">GSTIN: {{ $invoice->company->gstin ?? '27AABCU9603R1ZM' }} • PAN: {{ $invoice->company->pan_number ?? 'AABCU9603R' }}</div>
             </div>
@@ -112,7 +112,7 @@
                     <strong>Bank Details for Electronic Transfer / IMPS / NEFT:</strong><br>
                     Bank Name: HDFC Bank Ltd • Account: 50200012345678<br>
                     IFSC: HDFC0000123 • Branch: Sector 18 Automotive Zone, Mumbai<br>
-                    UPI ID: abcautocare@hdfcbank
+                    UPI ID: thrumble.garage@hdfcbank
                 </div>
             </div>
 
@@ -155,7 +155,7 @@
             </div>
             <div>
                 <div class="sig-box">
-                    For {{ $invoice->company->legal_name ?? 'ABC Auto Care Solutions Pvt Ltd' }}<br>
+                    For {{ $invoice->company->legal_name ?? 'thrumble.garage' }}<br>
                     <span style="font-size: 8px; font-weight: normal; color: #64748b;">(Authorized Signatory)</span>
                 </div>
             </div>

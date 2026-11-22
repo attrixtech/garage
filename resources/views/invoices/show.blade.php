@@ -30,7 +30,7 @@
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 border-b border-slate-200 pb-6">
             <div>
                 <span class="text-xs font-bold uppercase text-blue-600 tracking-wider">TAX INVOICE (GST COMPLIANT)</span>
-                <h2 class="text-2xl font-black text-slate-900 mt-1">{{ $invoice->company->name ?? 'ABC Automobile Care & Service Centre' }}</h2>
+                <h2 class="text-2xl font-black text-slate-900 mt-1">{{ $invoice->company->name ?? 'thrumble.garage' }}</h2>
                 <div class="text-xs text-slate-500 mt-1">
                     {{ $invoice->company->address ?? 'Plot 42, Sector 18, Automotive Zone' }}, {{ $invoice->company->city ?? 'Mumbai' }}, {{ $invoice->company->state ?? 'Maharashtra' }} - {{ $invoice->company->postal_code ?? '400705' }}
                 </div>
@@ -122,10 +122,10 @@
             <div class="text-xs text-slate-500 space-y-1">
                 <div class="font-bold uppercase tracking-wider text-slate-700">Bank Details for Payment</div>
                 <div>Bank: <strong>HDFC Bank Ltd</strong></div>
-                <div>Account Name: <strong>ABC Auto Care Solutions Pvt Ltd</strong></div>
+                <div>Account Name: <strong>{{ $invoice->company->legal_name ?? 'thrumble.garage' }}</strong></div>
                 <div>Account Number: <strong>50200012345678</strong></div>
                 <div>IFSC Code: <strong>HDFC0000123</strong></div>
-                <div>UPI ID: <strong>abcautocare@hdfcbank</strong></div>
+                <div>UPI ID: <strong>thrumble.garage@hdfcbank</strong></div>
             </div>
 
             <div class="w-80 space-y-2 text-xs">

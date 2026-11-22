@@ -2699,7 +2699,7 @@ Use asynchronous processing for bulk notifications and exports.
 
 Create a realistic demo company.
 
-**Company Name:** ABC Automobile Care & Service Centre
+**Company Name:** thrumble.garage
 
 Business type: Multi-brand car and two-wheeler garage.
 

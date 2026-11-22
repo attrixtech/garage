@@ -23,7 +23,7 @@
     </div>
 
     <div class="header">
-        <div style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">ABC Automobile Care & Service Centre</div>
+        <div style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">thrumble.garage</div>
         <div class="title">OFFICIAL PAYMENT RECEIPT</div>
         <div class="receipt-num">{{ $payment->payment_number }}</div>
         <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Date: {{ $payment->payment_date->format('d M Y') }}</div>
@@ -59,7 +59,7 @@
 
     <div class="sig">
         Authorized Stamp & Signature<br>
-        <strong>ABC Automobile Care & Service Centre</strong>
+        <strong>thrumble.garage</strong>
     </div>
 </body>
 </html>

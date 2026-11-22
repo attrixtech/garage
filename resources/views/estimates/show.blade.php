@@ -28,7 +28,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 space-y-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-6">
             <div>
-                <span class="text-[11px] font-bold uppercase text-blue-600 tracking-wider">ABC Automobile Care & Service Centre</span>
+                <span class="text-[11px] font-bold uppercase text-blue-600 tracking-wider">thrumble.garage</span>
                 <h2 class="text-2xl font-black text-slate-900 mt-1">REPAIR ESTIMATE QUOTATION</h2>
                 <div class="text-xs text-slate-500 mt-0.5">Quote Ref: <span class="font-mono font-bold text-slate-800">{{ $estimate->estimate_number }}</span> • Job Card: <a href="{{ route('job-cards.show', $estimate->job_card_id) }}" class="text-blue-600 font-mono font-bold">{{ $estimate->jobCard->job_card_number }}</a></div>
             </div>

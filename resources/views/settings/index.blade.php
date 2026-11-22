@@ -87,7 +87,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Invoice Footer Terms & Note</label>
-                        <textarea name="invoice_footer_note" rows="2" class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">{{ old('invoice_footer_note', $settings['invoice_footer_note'] ?? 'Thank you for choosing ABC Automobile Care! Drive Safe.') }}</textarea>
+                        <textarea name="invoice_footer_note" rows="2" class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">{{ old('invoice_footer_note', $settings['invoice_footer_note'] ?? 'Thank you for choosing thrumble.garage! Drive Safe.') }}</textarea>
                     </div>
                 </div>
 

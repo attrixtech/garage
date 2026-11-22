@@ -172,7 +172,7 @@
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
-                    <input type="email" name="email" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border" placeholder="staff@automobile.com">
+                    <input type="email" name="email" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border" placeholder="staff@thrumble.garage">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Password *</label>

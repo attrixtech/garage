@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Automobile ERP') }} - @yield('title', 'Garage Management')</title>
+    <title>{{ config('app.name', 'thrumble.garage') }} - @yield('title', 'Garage Management')</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -99,7 +99,7 @@
                     <i data-lucide="wrench" class="w-4 h-4"></i>
                 </div>
                 <div :class="sidebarCollapsed ? 'lg:hidden' : ''" class="truncate">
-                    <h1 class="text-sm font-bold text-white tracking-tight leading-none truncate">WebotApp AutoERP</h1>
+                    <h1 class="text-sm font-bold text-white tracking-tight leading-none truncate">thrumble.garage</h1>
                     <span class="text-[10px] text-blue-400 font-medium">Garage Management</span>
                 </div>
             </a>
@@ -378,7 +378,7 @@
                     <i data-lucide="panel-left-close" class="w-4 h-4 transition-transform duration-200" :class="sidebarCollapsed ? 'rotate-180 text-blue-600' : ''"></i>
                 </button>
                 <div class="flex items-center gap-2">
-                    <h2 class="text-base font-bold text-slate-900">@yield('page_title', 'Workshop ERP')</h2>
+                    <h2 class="text-base font-bold text-slate-900">@yield('page_title', 'thrumble.garage')</h2>
                 </div>
             </div>
 
@@ -495,8 +495,18 @@
         @endif
 
         <!-- Main Page Body Container -->
-        <main :class="compactMode ? 'p-3 sm:p-4' : 'p-4 sm:p-6 lg:p-7'" class="flex-1 overflow-y-auto bg-slate-50 transition-all duration-150">
-            @yield('content')
+        <main :class="compactMode ? 'p-3 sm:p-4' : 'p-4 sm:p-6 lg:p-7'" class="flex-1 overflow-y-auto bg-slate-50 transition-all duration-150 flex flex-col">
+            <div class="flex-1">
+                @yield('content')
+            </div>
+            <footer class="mt-8 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div>&copy; {{ date('Y') }} <span class="font-semibold text-slate-700">thrumble.garage</span>. All rights reserved.</div>
+                <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                    <span>Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-blue-600 transition">Attrix Technologies</a></span>
+                    <span class="text-slate-300">&bull;</span>
+                    <span>Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-blue-600 transition">Infusionn Pvt. Ltd.</a></span>
+                </div>
+            </footer>
         </main>
     </div>
 
