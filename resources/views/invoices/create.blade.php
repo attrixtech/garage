@@ -29,7 +29,7 @@
                     <option value="">-- Choose Job Card --</option>
                     @foreach($jobCards as $jc)
                         <option value="{{ $jc->id }}">
-                            {{ $jc->job_card_number }} - {{ $jc->vehicle->registration_number ?? 'Vehicle' }} ({{ $jc->customer->full_name ?? 'Customer' }} - ₹{{ number_format($jc->final_grand_total, 2) }})
+                            {{ $jc->job_card_number }} - {{ $jc->vehicle->registration_number ?? 'Vehicle' }} ({{ $jc->customer->full_name ?? 'Customer' }} - {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jc->final_grand_total, 2) }})
                         </option>
                     @endforeach
                 </select>
@@ -80,7 +80,7 @@
                     <input type="text" name="item_name" required placeholder="e.g. Express Foam Wash & Sanitization" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Amount (Excl. Tax) ₹ *</label>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Amount (Excl. Tax) {{ \App\Support\CountryProfile::currencySymbol() }} *</label>
                     <input type="number" step="0.01" name="amount" required value="1000" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                 </div>
                 <div>

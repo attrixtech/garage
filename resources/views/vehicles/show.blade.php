@@ -141,7 +141,7 @@
                                 </span>
                             </td>
                             <td class="px-6 py-3.5 font-bold text-slate-900">
-                                ₹{{ number_format($jc->final_grand_total, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jc->final_grand_total, 2) }}
                             </td>
                             <td class="px-6 py-3.5 text-right">
                                 <a href="{{ route('job-cards.show', $jc->id) }}" class="text-blue-600 font-semibold hover:underline">

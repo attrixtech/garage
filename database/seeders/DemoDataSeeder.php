@@ -42,49 +42,57 @@ use App\Models\CustomerFeedback;
 use App\Models\ExpenseCategory;
 use App\Models\Expense;
 use App\Models\SystemSetting;
+use App\Support\CountryProfile;
 
 class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
+        $brandName = config('branding.name', 'Auto Workshop Suite');
+        $taxRate = CountryProfile::taxRate();
+        $halfTaxRate = round($taxRate / 2, 2);
+
         // 1. Company
         $company = Company::create([
-            'name' => 'thrumble.garage',
-            'legal_name' => 'thrumble.garage',
-            'registration_number' => 'U50200MH2021PTC368945',
-            'gstin' => '27AABCU9603R1ZM',
-            'pan_number' => 'AABCU9603R',
-            'email' => 'info@thrumble.garage',
-            'phone' => '+91 98200 12345',
-            'website' => 'https://thrumble.garage',
-            'address' => 'Plot 42, Sector 18, Automotive Zone',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'postal_code' => '400705',
-            'country' => 'India',
-            'currency' => 'INR',
-            'currency_symbol' => '₹',
-            'invoice_prefix' => 'TG-',
+            'name' => $brandName,
+            'legal_name' => $brandName,
+            'registration_number' => 'REG-' . CountryProfile::seedCode() . '-2026-001',
+            'gstin' => CountryProfile::taxId(),
+            'pan_number' => null,
+            'email' => CountryProfile::brandEmail(),
+            'phone' => CountryProfile::phone(),
+            'website' => 'https://' . CountryProfile::brandDomain(),
+            'address' => CountryProfile::street(),
+            'city' => CountryProfile::city(),
+            'state' => CountryProfile::state(),
+            'postal_code' => CountryProfile::postalCode(),
+            'country' => CountryProfile::countryName(),
+            'currency' => CountryProfile::currencyCode(),
+            'currency_symbol' => CountryProfile::currencySymbol(),
+            'invoice_prefix' => 'INV-',
             'settings' => [
-                'tax_type' => 'GST',
-                'cgst_default' => 9.00,
-                'sgst_default' => 9.00,
-                'igst_default' => 18.00,
+                'tax_type' => CountryProfile::taxLabel(),
+                'cgst_default' => $halfTaxRate,
+                'sgst_default' => $halfTaxRate,
+                'igst_default' => $taxRate,
                 'allow_negative_stock' => false,
             ]
         ]);
 
         // 2. Branches
+        $mainLoc = CountryProfile::sampleLocation(0);
+        $expressLoc = CountryProfile::sampleLocation(1);
+
         $mainBranch = Branch::create([
             'company_id' => $company->id,
             'name' => 'Downtown Central Workshop',
             'code' => 'DOWNTOWN-01',
-            'phone' => '+91 98200 12346',
-            'email' => 'downtown@thrumble.garage',
-            'address' => 'Plot 42, Sector 18, Industrial Estate',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'postal_code' => '400705',
+            'phone' => CountryProfile::samplePhone(0),
+            'email' => CountryProfile::demoEmail('downtown'),
+            'address' => $mainLoc['street'],
+            'city' => $mainLoc['city'],
+            'state' => $mainLoc['state'],
+            'postal_code' => $mainLoc['postal_code'],
             'is_main' => true,
             'is_active' => true,
         ]);
@@ -93,12 +101,12 @@ class DemoDataSeeder extends Seeder
             'company_id' => $company->id,
             'name' => 'Highway Express Hub',
             'code' => 'HIGHWAY-02',
-            'phone' => '+91 98200 12347',
-            'email' => 'highway@thrumble.garage',
-            'address' => 'Service Road, Near Toll Plaza, NH-48',
-            'city' => 'Navi Mumbai',
-            'state' => 'Maharashtra',
-            'postal_code' => '410210',
+            'phone' => CountryProfile::samplePhone(1),
+            'email' => CountryProfile::demoEmail('highway'),
+            'address' => $expressLoc['street'],
+            'city' => $expressLoc['city'],
+            'state' => $expressLoc['state'],
+            'postal_code' => $expressLoc['postal_code'],
             'is_main' => false,
             'is_active' => true,
         ]);
@@ -134,94 +142,104 @@ class DemoDataSeeder extends Seeder
         // 5. Users & Employees (10 Employees)
         $usersData = [
             [
-                'name' => 'Rajesh Sharma (Admin)',
-                'email' => 'admin@thrumble.garage',
-                'phone' => '+91 98111 00001',
+                'key' => 'admin',
+                'name' => CountryProfile::samplePerson(0) . ' (Admin)',
+                'email' => CountryProfile::demoEmail('admin'),
+                'phone' => CountryProfile::samplePhone(0),
                 'role_id' => $adminRole->id,
                 'designation' => 'Managing Director & Chief Engineer',
-                'salary' => 95000,
-                'hourly_rate' => 600,
+                'salary' => CountryProfile::scaledAmount(95000),
+                'hourly_rate' => CountryProfile::scaledAmount(600),
             ],
             [
-                'name' => 'Vikram Patil (Manager)',
-                'email' => 'manager@thrumble.garage',
-                'phone' => '+91 98111 00002',
+                'key' => 'manager',
+                'name' => CountryProfile::samplePerson(1) . ' (Manager)',
+                'email' => CountryProfile::demoEmail('manager'),
+                'phone' => CountryProfile::samplePhone(1),
                 'role_id' => $managerRole->id,
                 'designation' => 'Workshop General Manager',
-                'salary' => 65000,
-                'hourly_rate' => 450,
+                'salary' => CountryProfile::scaledAmount(65000),
+                'hourly_rate' => CountryProfile::scaledAmount(450),
             ],
             [
-                'name' => 'Amit Verma (Lead Advisor)',
-                'email' => 'advisor@thrumble.garage',
-                'phone' => '+91 98111 00003',
+                'key' => 'advisor',
+                'name' => CountryProfile::samplePerson(2) . ' (Lead Advisor)',
+                'email' => CountryProfile::demoEmail('advisor'),
+                'phone' => CountryProfile::samplePhone(2),
                 'role_id' => $advisorRole->id,
                 'designation' => 'Senior Service Advisor',
-                'salary' => 42000,
-                'hourly_rate' => 280,
+                'salary' => CountryProfile::scaledAmount(42000),
+                'hourly_rate' => CountryProfile::scaledAmount(280),
             ],
             [
-                'name' => 'Pooja Nair (Service Advisor)',
-                'email' => 'advisor2@thrumble.garage',
-                'phone' => '+91 98111 00004',
+                'key' => 'advisor2',
+                'name' => CountryProfile::samplePerson(3) . ' (Service Advisor)',
+                'email' => CountryProfile::demoEmail('advisor2'),
+                'phone' => CountryProfile::samplePhone(3),
                 'role_id' => $advisorRole->id,
                 'designation' => 'Customer Relations & Service Advisor',
-                'salary' => 38000,
-                'hourly_rate' => 250,
+                'salary' => CountryProfile::scaledAmount(38000),
+                'hourly_rate' => CountryProfile::scaledAmount(250),
             ],
             [
-                'name' => 'Suresh Kumar (Lead Mechanic)',
-                'email' => 'mechanic@thrumble.garage',
-                'phone' => '+91 98111 00005',
+                'key' => 'mechanic',
+                'name' => CountryProfile::samplePerson(4) . ' (Lead Mechanic)',
+                'email' => CountryProfile::demoEmail('mechanic'),
+                'phone' => CountryProfile::samplePhone(4),
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Master Technician & Lead Mechanic',
-                'salary' => 48000,
-                'hourly_rate' => 320,
+                'salary' => CountryProfile::scaledAmount(48000),
+                'hourly_rate' => CountryProfile::scaledAmount(320),
             ],
             [
-                'name' => 'Dinesh Patel (Senior Technician)',
-                'email' => 'tech1@thrumble.garage',
-                'phone' => '+91 98111 00006',
+                'key' => 'tech1',
+                'name' => CountryProfile::samplePerson(5) . ' (Senior Technician)',
+                'email' => CountryProfile::demoEmail('tech1'),
+                'phone' => CountryProfile::samplePhone(5),
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Powertrain & Engine Specialist',
-                'salary' => 36000,
-                'hourly_rate' => 240,
+                'salary' => CountryProfile::scaledAmount(36000),
+                'hourly_rate' => CountryProfile::scaledAmount(240),
             ],
             [
-                'name' => 'Sunil Rao (Electrical & EV Tech)',
-                'email' => 'tech2@thrumble.garage',
-                'phone' => '+91 98111 00007',
+                'key' => 'tech2',
+                'name' => CountryProfile::samplePerson(6) . ' (Electrical & EV Tech)',
+                'email' => CountryProfile::demoEmail('tech2'),
+                'phone' => CountryProfile::samplePhone(6),
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Certified High-Voltage EV Technician',
-                'salary' => 40000,
-                'hourly_rate' => 260,
+                'salary' => CountryProfile::scaledAmount(40000),
+                'hourly_rate' => CountryProfile::scaledAmount(260),
             ],
             [
-                'name' => 'Deepak Yadav (Suspension & Brakes)',
-                'email' => 'tech3@thrumble.garage',
-                'phone' => '+91 98111 00008',
+                'key' => 'tech3',
+                'name' => CountryProfile::samplePerson(7) . ' (Suspension & Brakes)',
+                'email' => CountryProfile::demoEmail('tech3'),
+                'phone' => CountryProfile::samplePhone(7),
                 'role_id' => $mechanicRole->id,
                 'designation' => 'Chassis & Alignment Specialist',
-                'salary' => 32000,
-                'hourly_rate' => 220,
+                'salary' => CountryProfile::scaledAmount(32000),
+                'hourly_rate' => CountryProfile::scaledAmount(220),
             ],
             [
-                'name' => 'Manoj Gupta (Inventory Manager)',
-                'email' => 'inventory@thrumble.garage',
-                'phone' => '+91 98111 00009',
+                'key' => 'inventory',
+                'name' => CountryProfile::samplePerson(8) . ' (Inventory Manager)',
+                'email' => CountryProfile::demoEmail('inventory'),
+                'phone' => CountryProfile::samplePhone(0),
                 'role_id' => $invRole->id,
                 'designation' => 'Spare Parts & Stores Manager',
-                'salary' => 45000,
-                'hourly_rate' => 300,
+                'salary' => CountryProfile::scaledAmount(45000),
+                'hourly_rate' => CountryProfile::scaledAmount(300),
             ],
             [
-                'name' => 'Sneha Kulkarni (Accountant)',
-                'email' => 'accountant@thrumble.garage',
-                'phone' => '+91 98111 00010',
+                'key' => 'accountant',
+                'name' => CountryProfile::samplePerson(9) . ' (Accountant)',
+                'email' => CountryProfile::demoEmail('accountant'),
+                'phone' => CountryProfile::samplePhone(1),
                 'role_id' => $acctRole->id,
                 'designation' => 'Financial Controller & Chief Accountant',
-                'salary' => 45000,
-                'hourly_rate' => 300,
+                'salary' => CountryProfile::scaledAmount(45000),
+                'hourly_rate' => CountryProfile::scaledAmount(300),
             ],
         ];
 
@@ -252,7 +270,7 @@ class DemoDataSeeder extends Seeder
                 'status' => 'active',
             ]);
 
-            $users[$u['email']] = $user;
+            $users[$u['key']] = $user;
         }
 
         // 6. Vehicle Types
@@ -300,46 +318,45 @@ class DemoDataSeeder extends Seeder
         }
 
         // 8. 20 Customers (Mix of Individual, Corporate, Fleet)
-        $customersData = [
-            ['first_name' => 'Rahul', 'last_name' => 'Deshmukh', 'type' => 'individual', 'phone' => '+91 98210 11111', 'email' => 'rahul.deshmukh@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Ananya', 'last_name' => 'Iyer', 'type' => 'individual', 'phone' => '+91 98210 22222', 'email' => 'ananya.iyer@outlook.com', 'city' => 'Navi Mumbai'],
-            ['first_name' => 'Vikrant', 'last_name' => 'Mehta', 'type' => 'individual', 'phone' => '+91 98210 33333', 'email' => 'vikrant.mehta@yahoo.com', 'city' => 'Thane'],
-            ['first_name' => 'Priya', 'last_name' => 'Sharma', 'type' => 'individual', 'phone' => '+91 98210 44444', 'email' => 'priya.sharma@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Aditya', 'last_name' => 'Kapoor', 'type' => 'individual', 'phone' => '+91 98210 55555', 'email' => 'aditya.k@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Sanjay', 'last_name' => 'Jadhav', 'type' => 'individual', 'phone' => '+91 98210 66666', 'email' => 'sanjay.j@hotmail.com', 'city' => 'Pune'],
-            ['first_name' => 'Kavita', 'last_name' => 'Reddy', 'type' => 'individual', 'phone' => '+91 98210 77777', 'email' => 'kavita.reddy@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Naveen', 'last_name' => 'Chawla', 'type' => 'individual', 'phone' => '+91 98210 88888', 'email' => 'naveen.chawla@gmail.com', 'city' => 'Thane'],
-            ['first_name' => 'Sunita', 'last_name' => 'Bhatt', 'type' => 'individual', 'phone' => '+91 98210 99999', 'email' => 'sunita.b@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Manish', 'last_name' => 'Tiwari', 'type' => 'individual', 'phone' => '+91 98211 10001', 'email' => 'manish.t@gmail.com', 'city' => 'Navi Mumbai'],
-            ['first_name' => 'Rohan', 'last_name' => 'Kulkarni', 'type' => 'individual', 'phone' => '+91 98211 10002', 'email' => 'rohan.k@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Divya', 'last_name' => 'Pillai', 'type' => 'individual', 'phone' => '+91 98211 10003', 'email' => 'divya.p@gmail.com', 'city' => 'Thane'],
-            ['first_name' => 'Apex Logistics', 'last_name' => 'Pvt Ltd', 'type' => 'fleet', 'company_name' => 'Apex Logistics Solutions', 'gstin' => '27AAACA1234D1Z2', 'phone' => '+91 98211 10004', 'email' => 'fleet@apexlogistics.in', 'city' => 'Mumbai'],
-            ['first_name' => 'BlueDart Courier', 'last_name' => 'Fleet', 'type' => 'fleet', 'company_name' => 'BlueExpress Regional Fleet', 'gstin' => '27AAACB5678E1Z3', 'phone' => '+91 98211 10005', 'email' => 'dispatch@bluefleet.com', 'city' => 'Navi Mumbai'],
-            ['first_name' => 'TechCorp India', 'last_name' => 'Cab Service', 'type' => 'corporate', 'company_name' => 'TechCorp Mobility Pvt Ltd', 'gstin' => '27AAACT9012F1Z4', 'phone' => '+91 98211 10006', 'email' => 'admin@techcorpmobility.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Star Cabs', 'last_name' => 'Services', 'type' => 'corporate', 'company_name' => 'Star City Cabs Network', 'gstin' => '27AAACS3456G1Z5', 'phone' => '+91 98211 10007', 'email' => 'fleet@starcabs.in', 'city' => 'Thane'],
-            ['first_name' => 'Arun', 'last_name' => 'Pandey', 'type' => 'individual', 'phone' => '+91 98211 10008', 'email' => 'arun.pandey@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Geeta', 'last_name' => 'Menon', 'type' => 'individual', 'phone' => '+91 98211 10009', 'email' => 'geeta.menon@gmail.com', 'city' => 'Navi Mumbai'],
-            ['first_name' => 'Kunal', 'last_name' => 'Bakshi', 'type' => 'individual', 'phone' => '+91 98211 10010', 'email' => 'kunal.b@gmail.com', 'city' => 'Mumbai'],
-            ['first_name' => 'Zoya', 'last_name' => 'Khan', 'type' => 'individual', 'phone' => '+91 98211 10011', 'email' => 'zoya.k@gmail.com', 'city' => 'Thane'],
-        ];
-
         $customers = [];
-        foreach ($customersData as $c) {
+        for ($i = 0; $i < 20; $i++) {
+            $loc = CountryProfile::sampleLocation($i);
+            $isFleet = in_array($i, [12, 13], true);
+            $isCorp = in_array($i, [14, 15], true);
+            $type = $isFleet ? 'fleet' : ($isCorp ? 'corporate' : 'individual');
+
+            if ($isFleet || $isCorp) {
+                $compName = CountryProfile::sampleCompany($i);
+                $parts = explode(' ', $compName, 2);
+                $firstName = $parts[0];
+                $lastName = $parts[1] ?? 'Group';
+                $email = \Illuminate\Support\Str::slug($compName, '.') . '@' . CountryProfile::brandDomain();
+                $gstin = CountryProfile::sampleTaxId($i);
+            } else {
+                $fullName = CountryProfile::samplePerson($i);
+                $parts = explode(' ', $fullName, 2);
+                $firstName = $parts[0];
+                $lastName = $parts[1] ?? 'Customer';
+                $compName = null;
+                $email = strtolower($firstName . '.' . preg_replace('/[^a-z]/i', '', $lastName) . ($i + 1)) . '@' . CountryProfile::brandDomain();
+                $gstin = null;
+            }
+
             $customers[] = Customer::create([
                 'company_id' => $company->id,
                 'branch_id' => $mainBranch->id,
-                'customer_type' => $c['type'],
-                'first_name' => $c['first_name'],
-                'last_name' => $c['last_name'],
-                'company_name' => $c['company_name'] ?? null,
-                'email' => $c['email'],
-                'phone' => $c['phone'],
-                'gstin' => $c['gstin'] ?? null,
-                'address' => 'Sample Address, ' . $c['city'],
-                'city' => $c['city'],
-                'state' => 'Maharashtra',
-                'pincode' => '400001',
-                'credit_limit' => $c['type'] === 'fleet' ? 200000 : 25000,
+                'customer_type' => $type,
+                'first_name' => $firstName,
+                'last_name' => $lastName,
+                'company_name' => $compName,
+                'email' => $email,
+                'phone' => CountryProfile::samplePhone($i),
+                'gstin' => $gstin,
+                'address' => $loc['street'],
+                'city' => $loc['city'],
+                'state' => $loc['state'],
+                'pincode' => $loc['postal_code'],
+                'credit_limit' => CountryProfile::scaledAmount($type === 'fleet' ? 200000 : 25000),
                 'outstanding_balance' => 0.00,
                 'status' => 'active',
             ]);
@@ -415,29 +432,30 @@ class DemoDataSeeder extends Seeder
         }
 
         // 11. 50 Spare Parts across Categories & 10 Suppliers
-        $suppliersData = [
-            ['name' => 'Bosch Auto Parts India Ltd', 'phone' => '+91 99000 11111', 'gstin' => '27AAACB1111A1Z1', 'city' => 'Pune'],
-            ['name' => 'Castrol India Lubricants', 'phone' => '+91 99000 22222', 'gstin' => '27AAACC2222B1Z2', 'city' => 'Mumbai'],
-            ['name' => 'Exide Industries Ltd', 'phone' => '+91 99000 33333', 'gstin' => '27AAACE3333C1Z3', 'city' => 'Mumbai'],
-            ['name' => 'Uno Minda Technologies', 'phone' => '+91 99000 44444', 'gstin' => '27AAACU4444D1Z4', 'city' => 'Pune'],
-            ['name' => 'MRF Tyres & Rubber Ltd', 'phone' => '+91 99000 55555', 'gstin' => '27AAACM5555E1Z5', 'city' => 'Thane'],
-            ['name' => 'Mobil 1 Engine Oils (ExxonMobil)', 'phone' => '+91 99000 66666', 'gstin' => '27AAACM6666F1Z6', 'city' => 'Mumbai'],
-            ['name' => 'Brembo Brake Systems India', 'phone' => '+91 99000 77777', 'gstin' => '27AAACB7777G1Z7', 'city' => 'Pune'],
-            ['name' => 'Denso Auto Components', 'phone' => '+91 99000 88888', 'gstin' => '27AAACD8888H1Z8', 'city' => 'Mumbai'],
-            ['name' => 'NGK Spark Plugs India', 'phone' => '+91 99000 99999', 'gstin' => '27AAACN9999I1Z9', 'city' => 'Navi Mumbai'],
-            ['name' => 'Lumax Auto Technologies', 'phone' => '+91 99001 00001', 'gstin' => '27AAACL0000J1Z0', 'city' => 'Pune'],
+        $supplierNames = [
+            'Bosch Auto Parts Distribution',
+            'Castrol Automotive Lubricants',
+            'Exide Power & Batteries',
+            'Uno Minda Auto Components',
+            'Global Tyres & Rubber Supply',
+            'Mobil 1 Engine Oils Distribution',
+            'Brembo Brake Systems Supply',
+            'Denso Auto Components',
+            'NGK Spark Plugs Distribution',
+            'Lumax Automotive Lighting',
         ];
 
         $suppliers = [];
-        foreach ($suppliersData as $s) {
+        foreach ($supplierNames as $idx => $sName) {
+            $sLoc = CountryProfile::sampleLocation($idx);
             $suppliers[] = Supplier::create([
                 'company_id' => $company->id,
                 'branch_id' => $mainBranch->id,
-                'name' => $s['name'],
-                'phone' => $s['phone'],
-                'gstin' => $s['gstin'],
-                'city' => $s['city'],
-                'state' => 'Maharashtra',
+                'name' => $sName,
+                'phone' => CountryProfile::samplePhone($idx),
+                'gstin' => CountryProfile::sampleTaxId($idx),
+                'city' => $sLoc['city'],
+                'state' => $sLoc['state'],
                 'outstanding_balance' => 0.00,
             ]);
         }
@@ -497,7 +515,7 @@ class DemoDataSeeder extends Seeder
                     'unit_cost' => $cost,
                     'balance_after' => $stock,
                     'remarks' => 'Opening stock valuation',
-                    'created_by' => $users['inventory@thrumble.garage']->id,
+                    'created_by' => $users['inventory']->id,
                 ]);
 
                 $spareParts[] = $part;
@@ -591,12 +609,12 @@ class DemoDataSeeder extends Seeder
             'delivered'
         ];
 
-        $advisors = [$users['advisor@thrumble.garage'], $users['advisor2@thrumble.garage']];
+        $advisors = [$users['advisor'], $users['advisor2']];
         $mechanics = [
-            $users['mechanic@thrumble.garage'],
-            $users['tech1@thrumble.garage'],
-            $users['tech2@thrumble.garage'],
-            $users['tech3@thrumble.garage']
+            $users['mechanic'],
+            $users['tech1'],
+            $users['tech2'],
+            $users['tech3']
         ];
 
         $jobCards = [];
@@ -744,7 +762,7 @@ class DemoDataSeeder extends Seeder
             if (in_array($status, ['quality_check', 'ready_for_delivery', 'delivered'])) {
                 QualityInspection::create([
                     'job_card_id' => $jc->id,
-                    'inspector_id' => $users['manager@thrumble.garage']->id,
+                    'inspector_id' => $users['manager']->id,
                     'road_test_done' => true,
                     'engine_sound_ok' => true,
                     'brake_test_ok' => true,
@@ -799,9 +817,9 @@ class DemoDataSeeder extends Seeder
                 'paid_amount' => $isPaid ? $grand : 0.00,
                 'balance_due' => $isPaid ? 0.00 : $grand,
                 'payment_status' => $isPaid ? 'paid' : 'unpaid',
-                'notes' => 'Thank you for choosing thrumble.garage!',
+                'notes' => 'Thank you for choosing ' . $brandName . '!',
                 'terms_and_conditions' => '1. All parts carry standard manufacturer warranty.' . "\n" . '2. Labour warranted for 30 days or 1,000 km.',
-                'created_by' => $users['accountant@thrumble.garage']->id,
+                'created_by' => $users['accountant']->id,
             ]);
 
             InvoiceItem::create([
@@ -843,7 +861,7 @@ class DemoDataSeeder extends Seeder
                     'payment_method' => ['upi', 'card', 'cash'][$i % 3],
                     'transaction_reference' => 'TXN-UPI-' . rand(10000000, 99999999),
                     'notes' => 'Full payment received at delivery counter.',
-                    'received_by' => $users['accountant@thrumble.garage']->id,
+                    'received_by' => $users['accountant']->id,
                 ]);
             }
         }
@@ -859,8 +877,8 @@ class DemoDataSeeder extends Seeder
                 'insurance_company_id' => $insCorps[$i % count($insCorps)]->id,
                 'policy_number' => 'POL-CLM-' . rand(100000, 999999),
                 'claim_date' => now()->subDays(20 - $i * 3)->toDateString(),
-                'surveyor_name' => 'K. V. Ramanathan',
-                'surveyor_phone' => '+91 98333 4444' . $i,
+                'surveyor_name' => CountryProfile::samplePerson(11),
+                'surveyor_phone' => CountryProfile::samplePhone($i),
                 'surveyor_inspection_date' => now()->subDays(18 - $i * 3)->toDateString(),
                 'estimated_claim_amount' => 24500.00,
                 'approved_claim_amount' => 21000.00,
@@ -924,15 +942,15 @@ class DemoDataSeeder extends Seeder
                 'payment_method' => 'bank_transfer',
                 'payee' => 'Vendor / Utility Authority',
                 'description' => 'Regular operational expense for workshop maintenance.',
-                'approved_by' => $users['manager@thrumble.garage']->id,
+                'approved_by' => $users['manager']->id,
             ]);
         }
 
         // 21. System Settings
-        SystemSetting::set('company_name', 'thrumble.garage', $mainBranch->id);
-        SystemSetting::set('default_tax_rate', '18', $mainBranch->id);
-        SystemSetting::set('currency_symbol', '₹', $mainBranch->id);
-        SystemSetting::set('invoice_footer_note', 'Thank you for choosing thrumble.garage! Drive Safe.', $mainBranch->id);
+        SystemSetting::set('company_name', $brandName, $mainBranch->id);
+        SystemSetting::set('default_tax_rate', (string) $taxRate, $mainBranch->id);
+        SystemSetting::set('currency_symbol', CountryProfile::currencySymbol(), $mainBranch->id);
+        SystemSetting::set('invoice_footer_note', 'Thank you for choosing ' . $brandName . '! Drive Safe.', $mainBranch->id);
     }
 }
 

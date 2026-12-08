@@ -31,7 +31,7 @@
             <div class="text-right">
                 <span class="text-[11px] font-semibold uppercase text-slate-400">Unit Valuation</span>
                 <div class="text-xl font-mono font-bold text-slate-800">
-                    ₹{{ number_format($sparePart->purchase_price, 2) }}
+                    {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sparePart->purchase_price, 2) }}
                 </div>
             </div>
         </div>
@@ -52,7 +52,7 @@
                         <th class="px-6 py-3.5">Transaction Type</th>
                         <th class="px-6 py-3.5">Reference</th>
                         <th class="px-6 py-3.5">Qty Change</th>
-                        <th class="px-6 py-3.5">Unit Cost (₹)</th>
+                        <th class="px-6 py-3.5">Unit Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5">Balance After</th>
                         <th class="px-6 py-3.5">Remarks / Reason</th>
                         <th class="px-6 py-3.5">Created By</th>
@@ -76,7 +76,7 @@
                                 {{ $ledger->quantity > 0 ? '+' : '' }}{{ $ledger->quantity }}
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($ledger->unit_cost, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($ledger->unit_cost, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
                                 {{ $ledger->balance_after }}

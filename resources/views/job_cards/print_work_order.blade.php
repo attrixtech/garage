@@ -25,11 +25,15 @@
         <button onclick="window.print()" style="padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Print Document</button>
     </div>
 
+    @php
+        $currency = \App\Support\CountryProfile::currencySymbol();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+    @endphp
     <div class="header">
         <div>
-            <div class="title">thrumble.garage</div>
+            <div class="title">{{ config('branding.name') }}</div>
             <div class="subtitle">Workshop Job Card & Technician Floor Work Order</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Plot 42, Sector 18, Automotive Zone, Mumbai • GSTIN: 27AABCU9603R1ZM</div>
+            <div style="font-size: 10px; color: #64748b; margin-top: 4px;">{{ \App\Support\CountryProfile::fullAddress() }} • {{ $taxIdLabel }}: {{ \App\Support\CountryProfile::taxId() }}</div>
         </div>
         <div style="text-align: right;">
             <div style="font-size: 16px; font-family: monospace; font-weight: bold;">{{ $jobCard->job_card_number }}</div>
@@ -67,7 +71,7 @@
                 <th>Operation / Service Name</th>
                 <th>Technician</th>
                 <th>Est Hours</th>
-                <th>Labour (₹)</th>
+                <th>Labour ({{ $currency }})</th>
             </tr>
         </thead>
         <tbody>
@@ -76,7 +80,7 @@
                     <td><strong>{{ $s->service_name }}</strong></td>
                     <td>{{ $s->mechanic->name ?? 'Workshop Staff' }}</td>
                     <td>{{ $s->estimated_hours }}</td>
-                    <td>₹{{ number_format($s->labour_charge, 2) }}</td>
+                    <td>{{ $currency }}{{ number_format($s->labour_charge, 2) }}</td>
                 </tr>
             @endforeach
         </tbody>

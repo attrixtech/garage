@@ -22,7 +22,7 @@
     </div>
 
     <div class="header">
-        <div style="font-size: 12px; font-weight: bold; color: #64748b; text-transform: uppercase;">thrumble.garage</div>
+        <div style="font-size: 12px; font-weight: bold; color: #64748b; text-transform: uppercase;">{{ config('branding.name') }}</div>
         <div class="title">VEHICLE DELIVERY GATE PASS</div>
         <div class="pass-num">{{ $jobCard->gate_pass_number }}</div>
         <div style="font-size: 11px; color: #64748b;">Issued on: {{ $jobCard->gate_pass_generated_at ? $jobCard->gate_pass_generated_at->format('d M Y, h:i A') : now()->format('d M Y, h:i A') }}</div>

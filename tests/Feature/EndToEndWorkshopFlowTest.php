@@ -16,13 +16,14 @@ use App\Models\StockLedger;
 use App\Services\InventoryService;
 use App\Services\JobCardService;
 use App\Services\BillingService;
+use App\Support\CountryProfile;
 
 class EndToEndWorkshopFlowTest extends TestCase
 {
     public function test_complete_workshop_lifecycle_from_checkin_to_gatepass_and_gst_billing(): void
     {
         // 1. Authenticate as Admin user
-        $admin = User::where('email', 'admin@thrumble.garage')->first();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->first();
         $this->assertNotNull($admin, 'Admin demo user must exist.');
         $this->actingAs($admin);
 
@@ -162,7 +163,7 @@ class EndToEndWorkshopFlowTest extends TestCase
 
     public function test_quick_customer_and_vehicle_creation_from_appointments_screen(): void
     {
-        $admin = User::where('email', 'admin@thrumble.garage')->first();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->first();
         $this->actingAs($admin);
 
         // 1. Visit appointments create page
@@ -212,7 +213,7 @@ class EndToEndWorkshopFlowTest extends TestCase
 
     public function test_vehicle_ajax_search_and_inspection_create_page(): void
     {
-        $admin = User::where('email', 'admin@thrumble.garage')->first();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->first();
         $this->actingAs($admin);
 
         // 1. Visit inspections create page
@@ -236,7 +237,7 @@ class EndToEndWorkshopFlowTest extends TestCase
 
     public function test_create_service_bay_from_workshop_board(): void
     {
-        $admin = User::where('email', 'admin@thrumble.garage')->first();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->first();
         $this->actingAs($admin);
 
         // 1. Visit workshop board
@@ -267,7 +268,7 @@ class EndToEndWorkshopFlowTest extends TestCase
 
     public function test_mechanics_crud_lifecycle(): void
     {
-        $admin = User::where('email', 'admin@thrumble.garage')->first();
+        $admin = User::where('email', CountryProfile::demoEmail('admin'))->first();
         $this->actingAs($admin);
 
         // 1. Visit mechanics index
@@ -277,7 +278,7 @@ class EndToEndWorkshopFlowTest extends TestCase
 
         // 2. Create a new mechanic
         $randomNum = rand(1000, 9999);
-        $email = "technician.{$randomNum}@thrumble.garage";
+        $email = CountryProfile::demoEmail("technician.{$randomNum}");
         $storeData = [
             'name' => 'Sunil Shinde',
             'email' => $email,

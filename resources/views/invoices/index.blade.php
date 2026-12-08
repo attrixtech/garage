@@ -11,7 +11,7 @@
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Invoiced</p>
-                <div class="text-2xl font-bold text-slate-900 mt-1">₹{{ number_format($totalInvoiced, 2) }}</div>
+                <div class="text-2xl font-bold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalInvoiced, 2) }}</div>
             </div>
             <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                 <i data-lucide="receipt" class="w-6 h-6"></i>
@@ -21,7 +21,7 @@
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Collected Revenue</p>
-                <div class="text-2xl font-bold text-emerald-600 mt-1">₹{{ number_format($totalPaid, 2) }}</div>
+                <div class="text-2xl font-bold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPaid, 2) }}</div>
             </div>
             <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <i data-lucide="check-circle" class="w-6 h-6"></i>
@@ -31,7 +31,7 @@
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending Receivables</p>
-                <div class="text-2xl font-bold text-rose-600 mt-1">₹{{ number_format($totalOutstanding, 2) }}</div>
+                <div class="text-2xl font-bold text-rose-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalOutstanding, 2) }}</div>
             </div>
             <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
                 <i data-lucide="clock" class="w-6 h-6"></i>
@@ -75,10 +75,10 @@
                         <th class="px-6 py-3.5">Date</th>
                         <th class="px-6 py-3.5">Customer</th>
                         <th class="px-6 py-3.5">Vehicle</th>
-                        <th class="px-6 py-3.5">Taxable Value (₹)</th>
-                        <th class="px-6 py-3.5">GST Tax (₹)</th>
-                        <th class="px-6 py-3.5">Grand Total (₹)</th>
-                        <th class="px-6 py-3.5">Balance Due (₹)</th>
+                        <th class="px-6 py-3.5">Taxable Value ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">GST Tax ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Grand Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Balance Due ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5">Payment Status</th>
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
@@ -102,16 +102,16 @@
                                 <div class="font-bold text-slate-800">{{ $inv->vehicle->registration_number ?? 'N/A' }}</div>
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($inv->taxable_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->taxable_amount, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono text-slate-600">
-                                ₹{{ number_format($inv->total_tax, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->total_tax, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($inv->grand_total, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->grand_total, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold {{ $inv->balance_due > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
-                                ₹{{ number_format($inv->balance_due, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->balance_due, 2) }}
                             </td>
                             <td class="px-6 py-4">
                                 <span class="px-2.5 py-1 text-[10px] font-bold rounded-full uppercase {{ $inv->payment_status === 'paid' ? 'bg-emerald-100 text-emerald-800' : ($inv->payment_status === 'partially_paid' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800') }}">

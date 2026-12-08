@@ -26,11 +26,16 @@
         <button onclick="window.print()" style="padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Print Estimate</button>
     </div>
 
+    @php
+        $currency = \App\Support\CountryProfile::currencySymbol();
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+    @endphp
     <div class="header">
         <div>
-            <div class="title">thrumble.garage</div>
+            <div class="title">{{ config('branding.name') }}</div>
             <div class="subtitle">Official Repair Estimate & Quotation</div>
-            <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Plot 42, Sector 18, Automotive Zone, Mumbai • GSTIN: 27AABCU9603R1ZM</div>
+            <div style="font-size: 10px; color: #64748b; margin-top: 4px;">{{ \App\Support\CountryProfile::fullAddress() }} • {{ $taxIdLabel }}: {{ \App\Support\CountryProfile::taxId() }}</div>
         </div>
         <div style="text-align: right;">
             <div style="font-size: 16px; font-family: monospace; font-weight: bold;">{{ $estimate->estimate_number }}</div>
@@ -63,10 +68,10 @@
                 <th>Type</th>
                 <th>Description</th>
                 <th>Qty</th>
-                <th>Unit Rate (₹)</th>
-                <th>GST Rate</th>
-                <th>Tax Amount (₹)</th>
-                <th style="text-align: right;">Total Amount (₹)</th>
+                <th>Unit Rate ({{ $currency }})</th>
+                <th>{{ $taxLabel }} Rate</th>
+                <th>Tax Amount ({{ $currency }})</th>
+                <th style="text-align: right;">Total Amount ({{ $currency }})</th>
             </tr>
         </thead>
         <tbody>
@@ -75,10 +80,10 @@
                     <td style="text-transform: uppercase; font-size: 10px; font-weight: bold;">{{ $it->item_type }}</td>
                     <td><strong>{{ $it->description }}</strong></td>
                     <td>{{ $it->quantity }}</td>
-                    <td>₹{{ number_format($it->unit_price, 2) }}</td>
+                    <td>{{ $currency }}{{ number_format($it->unit_price, 2) }}</td>
                     <td>{{ $it->tax_percent }}%</td>
-                    <td>₹{{ number_format($it->tax_amount, 2) }}</td>
-                    <td style="text-align: right; font-weight: bold;">₹{{ number_format($it->total_amount, 2) }}</td>
+                    <td>{{ $currency }}{{ number_format($it->tax_amount, 2) }}</td>
+                    <td style="text-align: right; font-weight: bold;">{{ $currency }}{{ number_format($it->total_amount, 2) }}</td>
                 </tr>
             @endforeach
         </tbody>
@@ -87,19 +92,19 @@
     <div class="total-box">
         <div class="total-row">
             <span>Subtotal Labour:</span>
-            <strong>₹{{ number_format($estimate->subtotal_labour, 2) }}</strong>
+            <strong>{{ $currency }}{{ number_format($estimate->subtotal_labour, 2) }}</strong>
         </div>
         <div class="total-row">
             <span>Subtotal Parts:</span>
-            <strong>₹{{ number_format($estimate->subtotal_parts, 2) }}</strong>
+            <strong>{{ $currency }}{{ number_format($estimate->subtotal_parts, 2) }}</strong>
         </div>
         <div class="total-row">
-            <span>Applicable GST (18%):</span>
-            <strong>₹{{ number_format($estimate->tax_amount, 2) }}</strong>
+            <span>Applicable {{ $taxLabel }} ({{ \App\Support\CountryProfile::taxRate() }}%):</span>
+            <strong>{{ $currency }}{{ number_format($estimate->tax_amount, 2) }}</strong>
         </div>
         <div class="total-row" style="font-size: 14px; border-top: 2px solid #0f172a; padding-top: 6px; margin-top: 4px;">
             <span>Estimated Total:</span>
-            <strong style="color: #2563eb;">₹{{ number_format($estimate->grand_total, 2) }}</strong>
+            <strong style="color: #2563eb;">{{ $currency }}{{ number_format($estimate->grand_total, 2) }}</strong>
         </div>
     </div>
 
@@ -110,9 +115,14 @@
         </div>
         <div class="sig-box" style="text-align: right;">
             Authorized Service Advisor Signature
-            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">thrumble.garage</div>
+            <div style="font-size: 10px; color: #64748b; margin-top: 2px;">{{ config('branding.name') }}</div>
         </div>
     </div>
+    @if(filled(config('branding.powered_by')))
+        <div style="margin-top: 16px; text-align: center; font-size: 9px; color: #64748b;">
+            {{ config('branding.powered_by') }}
+        </div>
+    @endif
 </body>
 </html>
 

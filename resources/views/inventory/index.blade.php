@@ -31,7 +31,7 @@
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Stock Valuation</p>
-                <div class="text-2xl font-bold text-emerald-600 mt-1">₹{{ number_format($totalValuation, 2) }}</div>
+                <div class="text-2xl font-bold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalValuation, 2) }}</div>
             </div>
             <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <i data-lucide="wallet" class="w-6 h-6"></i>
@@ -107,11 +107,11 @@
                                 {{ $part->bin_location ?? 'N/A' }}
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($part->purchase_price, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($part->purchase_price, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($part->selling_price, 2) }}
-                                <div class="text-[10px] text-slate-400 font-normal">MRP: ₹{{ number_format($part->mrp, 2) }}</div>
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($part->selling_price, 2) }}
+                                <div class="text-[10px] text-slate-400 font-normal">MRP: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($part->mrp, 2) }}</div>
                             </td>
                             <td class="px-6 py-4">
                                 @php $isLow = $part->isLowStock(); @endphp

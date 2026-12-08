@@ -62,7 +62,7 @@
                 <input type="number" step="0.1" name="standard_time_hours" value="1.0" class="w-full px-3 py-2 text-xs font-mono border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Standard Labour Charge (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Standard Labour Charge ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="standard_labour_cost" value="600" required class="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
@@ -92,7 +92,7 @@
                         <th class="px-6 py-3.5">Category</th>
                         <th class="px-6 py-3.5">SAC Code</th>
                         <th class="px-6 py-3.5">Est. Time</th>
-                        <th class="px-6 py-3.5">Standard Labour (₹)</th>
+                        <th class="px-6 py-3.5">Standard Labour ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5">GST Rate</th>
                         <th class="px-6 py-3.5">Status</th>
                     </tr>
@@ -118,7 +118,7 @@
                                 {{ $srv->standard_time_hours }} hrs
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($srv->standard_labour_cost, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($srv->standard_labour_cost, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono">
                                 {{ $srv->default_gst_rate }}%

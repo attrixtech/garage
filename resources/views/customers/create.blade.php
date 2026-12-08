@@ -65,7 +65,7 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Mobile Phone Number *</label>
-                <input type="text" name="phone" required value="{{ old('phone') }}" placeholder="+91 98200 12345" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input type="text" name="phone" required value="{{ old('phone') }}" placeholder="{{ \App\Support\CountryProfile::phone() }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                 @error('phone') <p class="text-rose-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
         </div>
@@ -76,7 +76,7 @@
                 <input type="email" name="email" value="{{ old('email') }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">GSTIN (For Tax Invoices)</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }} (For Tax Invoices)</label>
                 <input type="text" name="gstin" value="{{ old('gstin') }}" placeholder="27AABCU9603R1ZM" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none font-mono" />
             </div>
             <div>
@@ -93,11 +93,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">City</label>
-                <input type="text" name="city" value="{{ old('city', 'Mumbai') }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input type="text" name="city" value="{{ old('city', \App\Support\CountryProfile::city()) }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">State</label>
-                <input type="text" name="state" value="{{ old('state', 'Maharashtra') }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input type="text" name="state" value="{{ old('state', \App\Support\CountryProfile::state()) }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">PIN Code</label>

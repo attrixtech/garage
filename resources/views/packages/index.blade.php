@@ -46,7 +46,7 @@
                 <div class="pt-4 border-t border-slate-100 flex items-baseline justify-between">
                     <div>
                         <span class="text-[10px] uppercase text-slate-400 font-semibold">Package Price</span>
-                        <div class="text-2xl font-mono font-bold text-blue-600">₹{{ number_format($pkg->package_price, 2) }}</div>
+                        <div class="text-2xl font-mono font-bold text-blue-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->package_price, 2) }}</div>
                     </div>
                     <div class="text-right text-[11px] text-slate-500">
                         Valid for {{ $pkg->valid_days }} days

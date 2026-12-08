@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "thrumble/garage",
+    "name": "app/auto-workshop-suite",
     "type": "project",
-    "description": "thrumble.garage - Garage & Workshop Management ERP Suite.",
+    "description": "Auto Workshop Suite - Garage & Vehicle Service Management ERP Suite.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

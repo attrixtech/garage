@@ -21,7 +21,7 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Phone Number *</label>
-                <input type="text" name="phone" required value="{{ old('phone') }}" placeholder="+91 99000 12345" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input type="text" name="phone" required value="{{ old('phone') }}" placeholder="{{ \App\Support\CountryProfile::phone() }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>
 
@@ -31,7 +31,7 @@
                 <input type="email" name="email" value="{{ old('email') }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">GSTIN</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
                 <input type="text" name="gstin" value="{{ old('gstin') }}" placeholder="27AAACB1111A1Z1" class="w-full px-3 py-2 text-xs font-mono uppercase rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>

@@ -184,7 +184,7 @@
                 </select>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Estimated Budget (₹)</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Estimated Budget ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                 <input type="number" step="0.01" name="estimated_cost" value="{{ old('estimated_cost', '3500') }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>
@@ -314,7 +314,7 @@
                 <!-- City -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">City / Area</label>
-                    <input type="text" x-model="newCust.city" placeholder="e.g. Mumbai, Andheri East" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                    <input type="text" x-model="newCust.city" placeholder="e.g. {{ \App\Support\CountryProfile::city() }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                 </div>
 
                 <!-- Vehicle Details Accordion (Optional) -->

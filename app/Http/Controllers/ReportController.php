@@ -80,7 +80,8 @@ class ReportController extends Controller
 
         $callback = function () use ($invoices) {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['Invoice #', 'Date', 'Customer Name', 'Customer GSTIN', 'Vehicle Plate', 'Taxable Value', 'CGST (9%)', 'SGST (9%)', 'Grand Total', 'Payment Status']);
+            $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+            fputcsv($handle, ['Invoice #', 'Date', 'Customer Name', "Customer {$taxIdLabel}", 'Vehicle Plate', 'Taxable Value', 'Tax Part A', 'Tax Part B', 'Grand Total', 'Payment Status']);
 
             foreach ($invoices as $inv) {
                 fputcsv($handle, [

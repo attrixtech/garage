@@ -10,7 +10,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
         <div>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Workshop Expenses</span>
-            <div class="text-3xl font-mono font-black text-rose-600 mt-1">₹{{ number_format($totalExpenses, 2) }}</div>
+            <div class="text-3xl font-mono font-black text-rose-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalExpenses, 2) }}</div>
             <p class="text-xs text-slate-500 mt-0.5">Rent, utility power, tooling maintenance, and staff welfare</p>
         </div>
 
@@ -46,7 +46,7 @@
                         <th class="px-6 py-3.5">Payment Mode</th>
                         <th class="px-6 py-3.5">Description</th>
                         <th class="px-6 py-3.5">Approved By</th>
-                        <th class="px-6 py-3.5 text-right">Amount (₹)</th>
+                        <th class="px-6 py-3.5 text-right">Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-medium">
@@ -74,7 +74,7 @@
                                 {{ $exp->approver->name ?? 'Manager' }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-rose-600 text-right text-sm">
-                                ₹{{ number_format($exp->amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($exp->amount, 2) }}
                             </td>
                         </tr>
                     @empty

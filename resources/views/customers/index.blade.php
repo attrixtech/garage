@@ -10,7 +10,7 @@
         <form method="GET" action="{{ route('customers.index') }}" class="flex flex-wrap items-center gap-3 flex-1">
             <div class="relative flex-1 min-w-[200px]">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search customer by name, phone, email, GSTIN..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none transition" />
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search customer by name, phone, email, {{ \App\Support\CountryProfile::taxIdLabel() }}..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none transition" />
             </div>
 
             <select name="type" onchange="this.form.submit()" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
@@ -58,7 +58,7 @@
                                     <div class="text-[11px] text-slate-500 font-medium">{{ $customer->company_name }}</div>
                                 @endif
                                 @if($customer->gstin)
-                                    <span class="inline-block mt-0.5 px-1.5 py-0.2 text-[10px] bg-slate-100 text-slate-600 rounded font-mono">GSTIN: {{ $customer->gstin }}</span>
+                                    <span class="inline-block mt-0.5 px-1.5 py-0.2 text-[10px] bg-slate-100 text-slate-600 rounded font-mono">{{ \App\Support\CountryProfile::taxIdLabel() }}: {{ $customer->gstin }}</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4">
@@ -80,7 +80,7 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 font-bold {{ $customer->outstanding_balance > 0 ? 'text-rose-600' : 'text-slate-800' }}">
-                                ₹{{ number_format($customer->outstanding_balance, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->outstanding_balance, 2) }}
                             </td>
                             <td class="px-6 py-4">
                                 <span class="px-2 py-0.5 text-[10px] font-bold rounded-full uppercase {{ $customer->status === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">

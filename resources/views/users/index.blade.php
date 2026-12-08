@@ -119,7 +119,7 @@
                             </span>
                         </td>
                         <td class="p-4 text-xs">{{ $user->branch->name ?? 'Main Workshop' }}</td>
-                        <td class="p-4 font-semibold text-gray-900">₹{{ number_format($user->employee->hourly_rate ?? 300, 2) }}/hr</td>
+                        <td class="p-4 font-semibold text-gray-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($user->employee->hourly_rate ?? 300, 2) }}/hr</td>
                         <td class="p-4">
                             <span class="px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">
                                 Active
@@ -172,7 +172,7 @@
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Email Address *</label>
-                    <input type="email" name="email" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border" placeholder="staff@thrumble.garage">
+                    <input type="email" name="email" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border" placeholder="{{ \App\Support\CountryProfile::demoEmail('staff') }}">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Password *</label>
@@ -182,7 +182,7 @@
             <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Phone *</label>
-                    <input type="text" name="phone" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border" placeholder="+91 98765 43210">
+                    <input type="text" name="phone" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border" placeholder="{{ \App\Support\CountryProfile::phone() }}">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Designation *</label>
@@ -208,7 +208,7 @@
                 </div>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-gray-700 mb-1">Hourly Labour Billing Rate (₹)</label>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Hourly Labour Billing Rate ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                 <input type="number" step="10" name="hourly_rate" value="350" class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">
             </div>
             <div class="pt-4 flex justify-end space-x-3">

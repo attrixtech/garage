@@ -48,13 +48,13 @@
                 <div class="text-right">
                     <div class="text-[11px] font-semibold uppercase text-slate-400 tracking-wider">Outstanding Balance</div>
                     <div class="text-2xl font-bold {{ $customer->outstanding_balance > 0 ? 'text-rose-600' : 'text-emerald-600' }}">
-                        ₹{{ number_format($customer->outstanding_balance, 2) }}
+                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->outstanding_balance, 2) }}
                     </div>
                 </div>
                 <div class="text-right">
                     <div class="text-[11px] font-semibold uppercase text-slate-400 tracking-wider">Credit Limit</div>
                     <div class="text-lg font-bold text-slate-700">
-                        ₹{{ number_format($customer->credit_limit, 2) }}
+                        {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->credit_limit, 2) }}
                     </div>
                 </div>
             </div>
@@ -71,7 +71,7 @@
                 <div class="font-bold text-slate-800 mt-0.5">{{ $customer->email ?? 'Not provided' }}</div>
             </div>
             <div>
-                <span class="text-slate-400 font-medium">GSTIN:</span>
+                <span class="text-slate-400 font-medium">{{ \App\Support\CountryProfile::taxIdLabel() }}:</span>
                 <div class="font-mono font-bold text-slate-800 mt-0.5">{{ $customer->gstin ?? 'Unregistered' }}</div>
             </div>
             <div>
@@ -157,7 +157,7 @@
                                 </span>
                             </td>
                             <td class="px-6 py-3.5 font-bold text-slate-900">
-                                ₹{{ number_format($jc->final_grand_total, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jc->final_grand_total, 2) }}
                             </td>
                             <td class="px-6 py-3.5 text-right">
                                 <a href="{{ route('job-cards.show', $jc->id) }}" class="text-blue-600 font-semibold hover:underline">

@@ -24,11 +24,15 @@
         </div>
     </div>
 
+    @php
+        $currency = \App\Support\CountryProfile::currencySymbol();
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+    @endphp
     <!-- Estimate Details Card -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 space-y-6">
         <div class="flex items-center justify-between border-b border-slate-200 pb-6">
             <div>
-                <span class="text-[11px] font-bold uppercase text-blue-600 tracking-wider">thrumble.garage</span>
+                <span class="text-[11px] font-bold uppercase text-blue-600 tracking-wider">{{ config('branding.name') }}</span>
                 <h2 class="text-2xl font-black text-slate-900 mt-1">REPAIR ESTIMATE QUOTATION</h2>
                 <div class="text-xs text-slate-500 mt-0.5">Quote Ref: <span class="font-mono font-bold text-slate-800">{{ $estimate->estimate_number }}</span> • Job Card: <a href="{{ route('job-cards.show', $estimate->job_card_id) }}" class="text-blue-600 font-mono font-bold">{{ $estimate->jobCard->job_card_number }}</a></div>
             </div>
@@ -66,10 +70,10 @@
                         <th class="px-4 py-3">Type</th>
                         <th class="px-4 py-3">Description</th>
                         <th class="px-4 py-3">Qty</th>
-                        <th class="px-4 py-3">Unit Price (₹)</th>
-                        <th class="px-4 py-3">GST Rate</th>
-                        <th class="px-4 py-3">Tax Amount (₹)</th>
-                        <th class="px-4 py-3 text-right">Total Amount (₹)</th>
+                        <th class="px-4 py-3">Unit Price ({{ $currency }})</th>
+                        <th class="px-4 py-3">{{ $taxLabel }} Rate</th>
+                        <th class="px-4 py-3">Tax Amount ({{ $currency }})</th>
+                        <th class="px-4 py-3 text-right">Total Amount ({{ $currency }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-medium">
@@ -85,16 +89,16 @@
                                 {{ $item->quantity }}
                             </td>
                             <td class="px-4 py-3 font-mono">
-                                ₹{{ number_format($item->unit_price, 2) }}
+                                {{ $currency }}{{ number_format($item->unit_price, 2) }}
                             </td>
                             <td class="px-4 py-3 font-mono">
                                 {{ $item->tax_percent }}%
                             </td>
                             <td class="px-4 py-3 font-mono">
-                                ₹{{ number_format($item->tax_amount, 2) }}
+                                {{ $currency }}{{ number_format($item->tax_amount, 2) }}
                             </td>
                             <td class="px-4 py-3 font-mono font-bold text-slate-900 text-right">
-                                ₹{{ number_format($item->total_amount, 2) }}
+                                {{ $currency }}{{ number_format($item->total_amount, 2) }}
                             </td>
                         </tr>
                     @endforeach
@@ -107,25 +111,25 @@
             <div class="w-72 space-y-2 text-xs">
                 <div class="flex justify-between text-slate-600">
                     <span>Subtotal Labour:</span>
-                    <span class="font-mono font-bold text-slate-800">₹{{ number_format($estimate->subtotal_labour, 2) }}</span>
+                    <span class="font-mono font-bold text-slate-800">{{ $currency }}{{ number_format($estimate->subtotal_labour, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
                     <span>Subtotal Parts:</span>
-                    <span class="font-mono font-bold text-slate-800">₹{{ number_format($estimate->subtotal_parts, 2) }}</span>
+                    <span class="font-mono font-bold text-slate-800">{{ $currency }}{{ number_format($estimate->subtotal_parts, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
-                    <span>Total GST (18%):</span>
-                    <span class="font-mono font-bold text-slate-800">₹{{ number_format($estimate->tax_amount, 2) }}</span>
+                    <span>Total {{ $taxLabel }} ({{ \App\Support\CountryProfile::taxRate() }}%):</span>
+                    <span class="font-mono font-bold text-slate-800">{{ $currency }}{{ number_format($estimate->tax_amount, 2) }}</span>
                 </div>
                 @if($estimate->discount_amount > 0)
                     <div class="flex justify-between text-emerald-600">
                         <span>Discount:</span>
-                        <span class="font-mono font-bold">-₹{{ number_format($estimate->discount_amount, 2) }}</span>
+                        <span class="font-mono font-bold">-{{ $currency }}{{ number_format($estimate->discount_amount, 2) }}</span>
                     </div>
                 @endif
                 <div class="flex justify-between text-base font-bold text-slate-900 pt-2 border-t border-slate-200">
                     <span>Estimated Total:</span>
-                    <span class="font-mono text-xl text-blue-600">₹{{ number_format($estimate->grand_total, 2) }}</span>
+                    <span class="font-mono text-xl text-blue-600">{{ $currency }}{{ number_format($estimate->grand_total, 2) }}</span>
                 </div>
             </div>
         </div>

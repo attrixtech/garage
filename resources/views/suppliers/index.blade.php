@@ -21,7 +21,7 @@
                 <thead class="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200 font-semibold">
                     <tr>
                         <th class="px-6 py-3.5">Supplier Name</th>
-                        <th class="px-6 py-3.5">GSTIN</th>
+                        <th class="px-6 py-3.5">{{ \App\Support\CountryProfile::taxIdLabel() }}</th>
                         <th class="px-6 py-3.5">Contact Phone</th>
                         <th class="px-6 py-3.5">City</th>
                         <th class="px-6 py-3.5">Payment Terms</th>

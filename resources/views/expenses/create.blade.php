@@ -24,7 +24,7 @@
                 </select>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Amount (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Amount ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="amount" required value="2500" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>
@@ -45,7 +45,7 @@
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Payee / Vendor Name *</label>
-                <input type="text" name="payee" required placeholder="e.g. Maharashtra State Electricity Board" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                <input type="text" name="payee" required placeholder="e.g. Utility / Vendor Name" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>
 

@@ -37,9 +37,9 @@
                         <th class="px-6 py-3.5">Job Card</th>
                         <th class="px-6 py-3.5">Customer</th>
                         <th class="px-6 py-3.5">Vehicle</th>
-                        <th class="px-6 py-3.5">Labour (₹)</th>
-                        <th class="px-6 py-3.5">Parts (₹)</th>
-                        <th class="px-6 py-3.5">Grand Total (₹)</th>
+                        <th class="px-6 py-3.5">Labour ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Parts ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Grand Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5">Status</th>
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
@@ -62,13 +62,13 @@
                                 <div class="text-[11px] text-slate-500">{{ $est->vehicle->brand->name ?? '' }} {{ $est->vehicle->model->name ?? '' }}</div>
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($est->subtotal_labour, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($est->subtotal_labour, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($est->subtotal_parts, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($est->subtotal_parts, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($est->grand_total, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($est->grand_total, 2) }}
                             </td>
                             <td class="px-6 py-4">
                                 <span class="px-2.5 py-1 text-[10px] font-bold rounded-full uppercase {{ $est->status === 'approved' ? 'bg-emerald-100 text-emerald-800' : ($est->status === 'rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800') }}">

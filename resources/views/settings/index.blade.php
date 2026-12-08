@@ -7,7 +7,7 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 tracking-tight">System Settings & Compliance</h1>
-            <p class="text-sm text-gray-500">Configure garage branding, Indian GSTIN registration, invoice numbering rules, and default tax rates.</p>
+            <p class="text-sm text-gray-500">Configure garage branding, {{ \App\Support\CountryProfile::taxIdLabel() }} registration, invoice numbering rules, and default tax rates.</p>
         </div>
     </div>
 
@@ -41,7 +41,7 @@
                             <input type="text" name="phone" value="{{ old('phone', $company->phone ?? '') }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">GSTIN Number *</label>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }} Number *</label>
                             <input type="text" name="gstin" value="{{ old('gstin', $company->gstin ?? '') }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border font-mono uppercase">
                         </div>
                         <div>
@@ -77,17 +77,17 @@
                             <input type="text" name="invoice_prefix" value="{{ old('invoice_prefix', $company->invoice_prefix ?? 'INV-') }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border font-mono uppercase">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-700 mb-1">Default GST Rate (%) *</label>
-                            <input type="number" step="0.5" name="default_tax_rate" value="{{ old('default_tax_rate', $settings['default_tax_rate'] ?? 18) }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Default {{ \App\Support\CountryProfile::taxLabel() }} Rate (%) *</label>
+                            <input type="number" step="0.5" name="default_tax_rate" value="{{ old('default_tax_rate', $settings['default_tax_rate'] ?? \App\Support\CountryProfile::taxRate()) }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-700 mb-1">Currency Symbol *</label>
-                            <input type="text" name="currency_symbol" value="{{ old('currency_symbol', $settings['currency_symbol'] ?? '₹') }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">
+                            <input type="text" name="currency_symbol" value="{{ old('currency_symbol', $settings['currency_symbol'] ?? \App\Support\CountryProfile::currencySymbol()) }}" required class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-gray-700 mb-1">Invoice Footer Terms & Note</label>
-                        <textarea name="invoice_footer_note" rows="2" class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">{{ old('invoice_footer_note', $settings['invoice_footer_note'] ?? 'Thank you for choosing thrumble.garage! Drive Safe.') }}</textarea>
+                        <textarea name="invoice_footer_note" rows="2" class="w-full text-sm border-gray-300 rounded-lg p-2.5 border">{{ old('invoice_footer_note', $settings['invoice_footer_note'] ?? 'Thank you for choosing ' . config('branding.name') . '! Drive Safe.') }}</textarea>
                     </div>
                 </div>
 

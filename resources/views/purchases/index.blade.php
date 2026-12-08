@@ -28,9 +28,9 @@
                         <th class="px-6 py-3.5">Order Date</th>
                         <th class="px-6 py-3.5">Supplier</th>
                         <th class="px-6 py-3.5">Ordered Items</th>
-                        <th class="px-6 py-3.5">Subtotal (₹)</th>
-                        <th class="px-6 py-3.5">Tax (₹)</th>
-                        <th class="px-6 py-3.5">Total Amount (₹)</th>
+                        <th class="px-6 py-3.5">Subtotal ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Tax ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Total Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5">Status</th>
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
@@ -53,13 +53,13 @@
                                 @endforeach
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($po->subtotal, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->subtotal, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($po->tax_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->tax_amount, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($po->total_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($po->total_amount, 2) }}
                             </td>
                             <td class="px-6 py-4">
                                 <span class="px-2.5 py-1 text-[10px] font-bold rounded-full uppercase {{ $po->status === 'received' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800' }}">

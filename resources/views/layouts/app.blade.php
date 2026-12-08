@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'thrumble.garage') }} - @yield('title', 'Garage Management')</title>
+    <title>{{ config('branding.name') }} - @yield('title', config('branding.tagline'))</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -99,8 +99,8 @@
                     <i data-lucide="wrench" class="w-4 h-4"></i>
                 </div>
                 <div :class="sidebarCollapsed ? 'lg:hidden' : ''" class="truncate">
-                    <h1 class="text-sm font-bold text-white tracking-tight leading-none truncate">thrumble.garage</h1>
-                    <span class="text-[10px] text-blue-400 font-medium">Garage Management</span>
+                    <h1 class="text-sm font-bold text-white tracking-tight leading-none truncate">{{ config('branding.name') }}</h1>
+                    <span class="text-[10px] text-blue-400 font-medium">{{ config('branding.tagline') }}</span>
                 </div>
             </a>
             <div class="flex items-center gap-1">
@@ -378,7 +378,7 @@
                     <i data-lucide="panel-left-close" class="w-4 h-4 transition-transform duration-200" :class="sidebarCollapsed ? 'rotate-180 text-blue-600' : ''"></i>
                 </button>
                 <div class="flex items-center gap-2">
-                    <h2 class="text-base font-bold text-slate-900">@yield('page_title', 'thrumble.garage')</h2>
+                    <h2 class="text-base font-bold text-slate-900">@yield('page_title', config('branding.name'))</h2>
                 </div>
             </div>
 
@@ -500,12 +500,28 @@
                 @yield('content')
             </div>
             <footer class="mt-8 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
-                <div>&copy; {{ date('Y') }} <span class="font-semibold text-slate-700">thrumble.garage</span>. All rights reserved.</div>
+                <div>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}</div>
+                @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
                 <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                    <span>Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-blue-600 transition">Attrix Technologies</a></span>
-                    <span class="text-slate-300">&bull;</span>
-                    <span>Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-blue-600 transition">Infusionn Pvt. Ltd.</a></span>
+                    @if(filled(config('branding.footer.credit_text')))
+                        @if(filled(config('branding.footer.credit_url')))
+                            <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-blue-600 transition">{{ config('branding.footer.credit_text') }}</a>
+                        @else
+                            <span class="font-semibold text-slate-700">{{ config('branding.footer.credit_text') }}</span>
+                        @endif
+                    @endif
+                    @if(filled(config('branding.footer.credit_text')) && filled(config('branding.footer.secondary_credit_text')))
+                        <span class="text-slate-300">&bull;</span>
+                    @endif
+                    @if(filled(config('branding.footer.secondary_credit_text')))
+                        @if(filled(config('branding.footer.secondary_credit_url')))
+                            <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-700 hover:text-blue-600 transition">{{ config('branding.footer.secondary_credit_text') }}</a>
+                        @else
+                            <span class="font-semibold text-slate-700">{{ config('branding.footer.secondary_credit_text') }}</span>
+                        @endif
+                    @endif
                 </div>
+                @endif
             </footer>
         </main>
     </div>

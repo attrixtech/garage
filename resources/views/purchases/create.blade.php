@@ -38,7 +38,7 @@
                     <select name="spare_part_id" required class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         <option value="">-- Choose Spare Part --</option>
                         @foreach($parts as $p)
-                            <option value="{{ $p->id }}">{{ $p->name }} ({{ $p->part_number }}) - Cost: ₹{{ number_format($p->purchase_price) }}</option>
+                            <option value="{{ $p->id }}">{{ $p->name }} ({{ $p->part_number }}) - Cost: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->purchase_price) }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -49,7 +49,7 @@
             </div>
 
             <div class="mt-4 sm:w-1/3">
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Agreed Unit Cost (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Agreed Unit Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="unit_price" value="450" required class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>

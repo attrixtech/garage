@@ -70,7 +70,7 @@
                             <td class="px-6 py-4">
                                 <span class="font-semibold text-slate-800">{{ $apt->service_type }}</span>
                                 @if($apt->estimated_cost > 0)
-                                    <div class="text-[11px] text-slate-500">Est: ₹{{ number_format($apt->estimated_cost, 2) }}</div>
+                                    <div class="text-[11px] text-slate-500">Est: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($apt->estimated_cost, 2) }}</div>
                                 @endif
                             </td>
                             <td class="px-6 py-4">

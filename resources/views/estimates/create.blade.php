@@ -28,15 +28,15 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subtotal Labour (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subtotal Labour ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="subtotal_labour" required value="{{ old('subtotal_labour', '1500') }}" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subtotal Parts (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Subtotal Parts ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="subtotal_parts" required value="{{ old('subtotal_parts', '2500') }}" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Special Discount (₹)</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Special Discount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                 <input type="number" step="0.01" name="discount_amount" value="{{ old('discount_amount', '0') }}" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>

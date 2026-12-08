@@ -152,7 +152,7 @@ class BillingService
             }
 
             if ($amount > $invoice->balance_due) {
-                throw new Exception("Payment amount exceeds balance due of ₹" . number_format($invoice->balance_due, 2));
+                throw new Exception("Payment amount exceeds balance due of " . \App\Support\CountryProfile::formatMoney($invoice->balance_due));
             }
 
             $year = date('Y');

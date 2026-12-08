@@ -10,7 +10,7 @@
     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Collections Recorded</span>
-            <div class="text-3xl font-mono font-black text-emerald-600 mt-1">₹{{ number_format($totalCollected, 2) }}</div>
+            <div class="text-3xl font-mono font-black text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalCollected, 2) }}</div>
             <p class="text-xs text-slate-500 mt-0.5">Payments reconciled across Cash, UPI, Cards, and Net Banking</p>
         </div>
 
@@ -41,7 +41,7 @@
                         <th class="px-6 py-3.5">Payment Mode</th>
                         <th class="px-6 py-3.5">Transaction Ref / UTR</th>
                         <th class="px-6 py-3.5">Received By</th>
-                        <th class="px-6 py-3.5">Amount (₹)</th>
+                        <th class="px-6 py-3.5">Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
                 </thead>
@@ -74,7 +74,7 @@
                                 {{ $pmt->receiver->name ?? 'Cashier' }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-emerald-600 text-sm">
-                                ₹{{ number_format($pmt->amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pmt->amount, 2) }}
                             </td>
                             <td class="px-6 py-4 text-right">
                                 <a href="{{ route('payments.receipt', $pmt->id) }}" target="_blank" class="p-1.5 text-slate-500 hover:text-blue-600 rounded" title="Print Receipt">

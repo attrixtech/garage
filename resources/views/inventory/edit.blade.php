@@ -51,15 +51,15 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Purchase Cost (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Purchase Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="purchase_price" required value="{{ old('purchase_price', $sparePart->purchase_price) }}" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Selling Price (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Selling Price ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="selling_price" required value="{{ old('selling_price', $sparePart->selling_price) }}" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">MRP (₹) *</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">MRP ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                 <input type="number" step="0.01" name="mrp" required value="{{ old('mrp', $sparePart->mrp) }}" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>

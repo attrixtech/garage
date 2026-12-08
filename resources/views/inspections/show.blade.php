@@ -24,7 +24,7 @@
         <!-- Header -->
         <div class="flex items-center justify-between border-b border-slate-200 pb-6">
             <div>
-                <span class="text-[11px] font-bold uppercase text-blue-600 tracking-wider">thrumble.garage</span>
+                <span class="text-[11px] font-bold uppercase text-blue-600 tracking-wider">{{ config('branding.name') }}</span>
                 <h2 class="text-xl font-black text-slate-900 mt-1">VEHICLE CHECK-IN INSPECTION REPORT</h2>
                 <div class="text-xs text-slate-500 mt-0.5">Report Reference: <span class="font-mono font-bold text-slate-800">{{ $inspection->inspection_number }}</span></div>
             </div>
@@ -127,7 +127,7 @@
             <div class="text-right">
                 <div class="border-b border-slate-300 pb-8 text-slate-400 italic">Authorized Inspector</div>
                 <div class="mt-2 font-bold text-slate-700">{{ $inspection->inspector->name ?? 'Workshop Staff' }}</div>
-                <div class="text-[10px] text-slate-400">thrumble.garage</div>
+                <div class="text-[10px] text-slate-400">{{ config('branding.name') }}</div>
             </div>
         </div>
     </div>

@@ -22,8 +22,12 @@
         <button onclick="window.print()" style="padding: 6px 14px; background: #0f172a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Print Receipt</button>
     </div>
 
+    @php
+        $currency = $payment->invoice->company->currency_symbol ?? \App\Support\CountryProfile::currencySymbol();
+        $brandName = $payment->invoice->company->name ?? config('branding.name');
+    @endphp
     <div class="header">
-        <div style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">thrumble.garage</div>
+        <div style="font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase;">{{ $brandName }}</div>
         <div class="title">OFFICIAL PAYMENT RECEIPT</div>
         <div class="receipt-num">{{ $payment->payment_number }}</div>
         <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Date: {{ $payment->payment_date->format('d M Y') }}</div>
@@ -31,7 +35,7 @@
 
     <div class="amt-box">
         <div class="label" style="color: #166534;">Amount Received</div>
-        <div class="amt-val">₹{{ number_format($payment->amount, 2) }}</div>
+        <div class="amt-val">{{ $currency }}{{ number_format($payment->amount, 2) }}</div>
     </div>
 
     <div class="row">
@@ -59,8 +63,13 @@
 
     <div class="sig">
         Authorized Stamp & Signature<br>
-        <strong>thrumble.garage</strong>
+        <strong>{{ $brandName }}</strong>
     </div>
+    @if(filled(config('branding.powered_by')))
+        <div style="margin-top: 16px; text-align: center; font-size: 9px; color: #64748b;">
+            {{ config('branding.powered_by') }}
+        </div>
+    @endif
 </body>
 </html>
 

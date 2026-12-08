@@ -57,7 +57,7 @@
                         <th class="px-6 py-3.5">Lead Mechanic</th>
                         <th class="px-6 py-3.5">Lift / Bay</th>
                         <th class="px-6 py-3.5">Status</th>
-                        <th class="px-6 py-3.5">Total (₹)</th>
+                        <th class="px-6 py-3.5">Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5 text-right">Actions</th>
                     </tr>
                 </thead>
@@ -114,7 +114,7 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($jc->final_grand_total, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jc->final_grand_total, 2) }}
                             </td>
                             <td class="px-6 py-4 text-right">
                                 <a href="{{ route('job-cards.show', $jc->id) }}" class="inline-flex items-center gap-1 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-xs font-bold transition">

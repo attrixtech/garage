@@ -62,11 +62,11 @@
                 <input type="email" name="email" value="{{ old('email', $customer->email) }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">GSTIN</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
                 <input type="text" name="gstin" value="{{ old('gstin', $customer->gstin) }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none font-mono" />
             </div>
             <div>
-                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Credit Limit (₹)</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Credit Limit ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                 <input type="number" step="0.01" name="credit_limit" value="{{ old('credit_limit', $customer->credit_limit) }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
             </div>
         </div>

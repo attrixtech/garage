@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'thrumble.garage'),
+    'name' => env('APP_NAME', 'Auto Workshop Suite'),
 
     /*
     |--------------------------------------------------------------------------

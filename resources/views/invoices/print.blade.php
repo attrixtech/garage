@@ -29,14 +29,21 @@
         <button onclick="window.print()" style="padding: 8px 16px; background: #0f172a; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Print Tax Invoice</button>
     </div>
 
+    @php
+        $currency = $invoice->company->currency_symbol ?? \App\Support\CountryProfile::currencySymbol();
+        $taxLabel = \App\Support\CountryProfile::taxLabel();
+        $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+        $companyCity = $invoice->company->city ?? \App\Support\CountryProfile::city();
+        $companyState = $invoice->company->state ?? \App\Support\CountryProfile::state();
+    @endphp
     <div class="tax-invoice-container">
         <!-- Top Header -->
         <div class="header">
             <div>
-                <div class="comp-title">{{ $invoice->company->name ?? 'thrumble.garage' }}</div>
-                <div style="font-size: 10px; color: #475569;">{{ $invoice->company->legal_name ?? 'thrumble.garage' }}</div>
-                <div style="font-size: 10px; margin-top: 2px;">{{ $invoice->company->address ?? 'Plot 42, Sector 18, Automotive Zone' }}, {{ $invoice->company->city ?? 'Mumbai' }}, {{ $invoice->company->state ?? 'Maharashtra' }} - {{ $invoice->company->postal_code ?? '400705' }}</div>
-                <div style="font-size: 10px; font-weight: bold; margin-top: 2px; font-family: monospace;">GSTIN: {{ $invoice->company->gstin ?? '27AABCU9603R1ZM' }} • PAN: {{ $invoice->company->pan_number ?? 'AABCU9603R' }}</div>
+                <div class="comp-title">{{ $invoice->company->name ?? config('branding.name') }}</div>
+                <div style="font-size: 10px; color: #475569;">{{ $invoice->company->legal_name ?? config('branding.name') }}</div>
+                <div style="font-size: 10px; margin-top: 2px;">{{ $invoice->company->address ?? \App\Support\CountryProfile::street() }}, {{ $companyCity }}, {{ $companyState }} - {{ $invoice->company->postal_code ?? \App\Support\CountryProfile::postalCode() }}</div>
+                <div style="font-size: 10px; font-weight: bold; margin-top: 2px; font-family: monospace;">{{ $taxIdLabel }}: {{ $invoice->company->gstin ?? \App\Support\CountryProfile::taxId() }}@if(!empty($invoice->company->pan_number)) • Reg ID: {{ $invoice->company->pan_number }}@endif</div>
             </div>
             <div style="text-align: right;">
                 <div class="inv-badge">TAX INVOICE</div>
@@ -58,14 +65,14 @@
                 @endif
                 <div>{{ $invoice->customer->address ?? '' }}, {{ $invoice->customer->city ?? '' }} - {{ $invoice->customer->pincode ?? '' }}</div>
                 <div>Phone: <strong>{{ $invoice->customer->phone }}</strong></div>
-                <div style="font-family: monospace; font-weight: bold; margin-top: 2px;">Customer GSTIN: {{ $invoice->customer->gstin ?? 'URP (Unregistered Person)' }}</div>
+                <div style="font-family: monospace; font-weight: bold; margin-top: 2px;">Customer {{ $taxIdLabel }}: {{ $invoice->customer->gstin ?? 'Unregistered' }}</div>
             </div>
             <div>
                 <div class="box-title">Vehicle & Service Details:</div>
                 <div style="font-size: 13px; font-family: monospace; font-weight: 900;">{{ $invoice->vehicle->registration_number ?? 'N/A' }}</div>
                 <div>{{ $invoice->vehicle->brand->name ?? '' }} {{ $invoice->vehicle->model->name ?? '' }} ({{ $invoice->vehicle->fuel_type }})</div>
-                <div>Place of Supply: <strong>Maharashtra (State Code: 27)</strong></div>
-                <div>Payment Terms: <strong>Immediate / Cash / UPI</strong></div>
+                <div>Place of Supply: <strong>{{ $companyState }}</strong></div>
+                <div>Payment Terms: <strong>Immediate / Cash / Card / Bank Transfer</strong></div>
                 <div>Payment Status: <strong style="text-transform: uppercase;">{{ $invoice->payment_status }}</strong></div>
             </div>
         </div>
@@ -76,13 +83,13 @@
                 <tr>
                     <th style="width: 25px;">#</th>
                     <th>Description of Goods / Services</th>
-                    <th style="width: 55px;">HSN/SAC</th>
+                    <th style="width: 55px;">Tax Code</th>
                     <th style="width: 35px; text-align: center;">Qty</th>
-                    <th style="width: 65px;" class="num">Rate (₹)</th>
-                    <th style="width: 70px;" class="num">Taxable (₹)</th>
-                    <th style="width: 60px;" class="num">CGST (₹)</th>
-                    <th style="width: 60px;" class="num">SGST (₹)</th>
-                    <th style="width: 75px;" class="num">Amount (₹)</th>
+                    <th style="width: 65px;" class="num">Rate ({{ $currency }})</th>
+                    <th style="width: 70px;" class="num">Taxable ({{ $currency }})</th>
+                    <th style="width: 60px;" class="num">CGST ({{ $currency }})</th>
+                    <th style="width: 60px;" class="num">SGST ({{ $currency }})</th>
+                    <th style="width: 75px;" class="num">Amount ({{ $currency }})</th>
                 </tr>
             </thead>
             <tbody>
@@ -109,37 +116,37 @@
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <div style="max-width: 420px; font-size: 10px;">
                 <div style="border: 1px solid #cbd5e1; padding: 8px; border-radius: 4px; background: #f8fafc;">
-                    <strong>Bank Details for Electronic Transfer / IMPS / NEFT:</strong><br>
-                    Bank Name: HDFC Bank Ltd • Account: 50200012345678<br>
-                    IFSC: HDFC0000123 • Branch: Sector 18 Automotive Zone, Mumbai<br>
-                    UPI ID: thrumble.garage@hdfcbank
+                    <strong>Billing & Payment Information:</strong><br>
+                    Payee: {{ $invoice->company->legal_name ?? config('branding.name') }}<br>
+                    Billing Email: {{ $invoice->company->email ?? \App\Support\CountryProfile::brandEmail('billing') }}<br>
+                    Phone: {{ $invoice->company->phone ?? \App\Support\CountryProfile::phone() }}
                 </div>
             </div>
 
             <div class="total-box">
                 <div class="total-row">
                     <span>Total Taxable Amount:</span>
-                    <strong style="font-family: monospace;">₹{{ number_format($invoice->taxable_amount, 2) }}</strong>
+                    <strong style="font-family: monospace;">{{ $currency }}{{ number_format($invoice->taxable_amount, 2) }}</strong>
                 </div>
                 <div class="total-row">
-                    <span>Central GST (CGST 9%):</span>
-                    <strong style="font-family: monospace;">₹{{ number_format($invoice->cgst_amount, 2) }}</strong>
+                    <span>{{ $taxLabel }} (Part A):</span>
+                    <strong style="font-family: monospace;">{{ $currency }}{{ number_format($invoice->cgst_amount, 2) }}</strong>
                 </div>
                 <div class="total-row">
-                    <span>State GST (SGST 9%):</span>
-                    <strong style="font-family: monospace;">₹{{ number_format($invoice->sgst_amount, 2) }}</strong>
+                    <span>{{ $taxLabel }} (Part B):</span>
+                    <strong style="font-family: monospace;">{{ $currency }}{{ number_format($invoice->sgst_amount, 2) }}</strong>
                 </div>
                 <div class="grand-row">
                     <span>Invoice Grand Total:</span>
-                    <span style="font-family: monospace; color: #0f172a;">₹{{ number_format($invoice->grand_total, 2) }}</span>
+                    <span style="font-family: monospace; color: #0f172a;">{{ $currency }}{{ number_format($invoice->grand_total, 2) }}</span>
                 </div>
                 <div class="total-row" style="color: #16a34a; font-weight: bold;">
                     <span>Amount Paid:</span>
-                    <span style="font-family: monospace;">₹{{ number_format($invoice->paid_amount, 2) }}</span>
+                    <span style="font-family: monospace;">{{ $currency }}{{ number_format($invoice->paid_amount, 2) }}</span>
                 </div>
                 <div class="total-row" style="color: #dc2626; font-weight: bold; border-bottom: none;">
                     <span>Balance Due:</span>
-                    <span style="font-family: monospace;">₹{{ number_format($invoice->balance_due, 2) }}</span>
+                    <span style="font-family: monospace;">{{ $currency }}{{ number_format($invoice->balance_due, 2) }}</span>
                 </div>
             </div>
         </div>
@@ -151,15 +158,20 @@
                 1. Warranty on new genuine spare parts is subject to manufacturer terms.<br>
                 2. Labour is guaranteed for 30 days or 1,000 KM whichever occurs first.<br>
                 3. Vehicles stored beyond 48 hours after readiness notice incur parking charges.<br>
-                4. Disputes subject to Mumbai jurisdiction only.
+                4. Disputes subject to {{ $companyCity }} jurisdiction only.
             </div>
             <div>
                 <div class="sig-box">
-                    For {{ $invoice->company->legal_name ?? 'thrumble.garage' }}<br>
+                    For {{ $invoice->company->legal_name ?? config('branding.name') }}<br>
                     <span style="font-size: 8px; font-weight: normal; color: #64748b;">(Authorized Signatory)</span>
                 </div>
             </div>
         </div>
+        @if(filled(config('branding.powered_by')))
+            <div style="margin-top: 16px; text-align: center; font-size: 9px; color: #64748b;">
+                {{ config('branding.powered_by') }}
+            </div>
+        @endif
     </div>
 </body>
 </html>

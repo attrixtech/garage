@@ -143,7 +143,7 @@
                 <div class="text-[11px] text-slate-500">{{ $jobCard->customer->email ?? 'No email' }}</div>
             </div>
             <div class="pt-2 border-t border-slate-100 text-xs text-slate-600">
-                <span>Balance: <strong class="{{ $jobCard->customer->outstanding_balance > 0 ? 'text-rose-600' : 'text-emerald-600' }} font-bold">₹{{ number_format($jobCard->customer->outstanding_balance, 2) }}</strong></span>
+                <span>Balance: <strong class="{{ $jobCard->customer->outstanding_balance > 0 ? 'text-rose-600' : 'text-emerald-600' }} font-bold">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jobCard->customer->outstanding_balance, 2) }}</strong></span>
             </div>
         </div>
 
@@ -199,11 +199,11 @@
                 <select name="service_id" required class="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500">
                     <option value="">-- Add Service Master --</option>
                     @foreach($allServices as $s)
-                        <option value="{{ $s->id }}">{{ $s->name }} (₹{{ number_format($s->standard_labour_cost) }})</option>
+                        <option value="{{ $s->id }}">{{ $s->name }} ({{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($s->standard_labour_cost) }})</option>
                     @endforeach
                 </select>
 
-                <input type="number" step="0.01" name="labour_charge" placeholder="Labour ₹" required value="500" class="w-24 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg font-mono font-bold" />
+                <input type="number" step="0.01" name="labour_charge" placeholder="Labour {{ \App\Support\CountryProfile::currencySymbol() }}" required value="500" class="w-24 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg font-mono font-bold" />
 
                 <button type="submit" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
@@ -221,7 +221,7 @@
                         <th class="px-6 py-3">Labour Charge</th>
                         <th class="px-6 py-3">GST Rate</th>
                         <th class="px-6 py-3">Tax Amount</th>
-                        <th class="px-6 py-3">Total (₹)</th>
+                        <th class="px-6 py-3">Total ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3">Status</th>
                     </tr>
                 </thead>
@@ -238,16 +238,16 @@
                                 {{ $srv->estimated_hours }} hrs
                             </td>
                             <td class="px-6 py-3.5 font-mono font-bold text-slate-800">
-                                ₹{{ number_format($srv->labour_charge, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($srv->labour_charge, 2) }}
                             </td>
                             <td class="px-6 py-3.5 font-mono">
                                 {{ $srv->gst_rate }}%
                             </td>
                             <td class="px-6 py-3.5 font-mono text-slate-600">
-                                ₹{{ number_format($srv->tax_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($srv->tax_amount, 2) }}
                             </td>
                             <td class="px-6 py-3.5 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($srv->total, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($srv->total, 2) }}
                             </td>
                             <td class="px-6 py-3.5">
                                 <span class="px-2 py-0.5 text-[10px] font-bold rounded uppercase {{ $srv->status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
@@ -281,7 +281,7 @@
                 <select name="spare_part_id" required class="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500">
                     <option value="">-- Allocate Spare Part --</option>
                     @foreach($allParts as $p)
-                        <option value="{{ $p->id }}">{{ $p->name }} (In Stock: {{ $p->current_stock }} • ₹{{ number_format($p->selling_price) }})</option>
+                        <option value="{{ $p->id }}">{{ $p->name }} (In Stock: {{ $p->current_stock }} • {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($p->selling_price) }})</option>
                     @endforeach
                 </select>
 
@@ -321,16 +321,16 @@
                                 {{ $pt->quantity }}
                             </td>
                             <td class="px-6 py-3.5 font-mono">
-                                ₹{{ number_format($pt->unit_price, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pt->unit_price, 2) }}
                             </td>
                             <td class="px-6 py-3.5 font-mono">
                                 {{ $pt->gst_rate }}%
                             </td>
                             <td class="px-6 py-3.5 font-mono text-slate-600">
-                                ₹{{ number_format($pt->tax_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pt->tax_amount, 2) }}
                             </td>
                             <td class="px-6 py-3.5 font-mono font-bold text-slate-900">
-                                ₹{{ number_format($pt->total_price, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pt->total_price, 2) }}
                             </td>
                             <td class="px-6 py-3.5">
                                 <span class="px-2.5 py-0.5 text-[10px] font-bold rounded uppercase {{ $pt->status === 'issued' ? 'bg-emerald-100 text-emerald-800' : ($pt->status === 'returned' ? 'bg-slate-100 text-slate-700' : 'bg-amber-100 text-amber-800') }}">
@@ -371,14 +371,14 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-1 text-xs">
             <div class="font-bold uppercase text-slate-400 tracking-wider">Job Card Financials (GST Inclusive)</div>
-            <div class="text-slate-600">Subtotal Labour: <strong class="text-slate-800">₹{{ number_format($jobCard->final_labour, 2) }}</strong></div>
-            <div class="text-slate-600">Subtotal Spare Parts: <strong class="text-slate-800">₹{{ number_format($jobCard->final_parts, 2) }}</strong></div>
+            <div class="text-slate-600">Subtotal Labour: <strong class="text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jobCard->final_labour, 2) }}</strong></div>
+            <div class="text-slate-600">Subtotal Spare Parts: <strong class="text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jobCard->final_parts, 2) }}</strong></div>
         </div>
 
         <div class="text-right">
             <span class="text-[11px] font-bold uppercase text-slate-400 tracking-wider">Total Estimated / Payable</span>
             <div class="text-3xl font-mono font-black text-slate-900 mt-1">
-                ₹{{ number_format($jobCard->final_grand_total, 2) }}
+                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($jobCard->final_grand_total, 2) }}
             </div>
             <div class="text-[11px] text-slate-500">Includes applicable GST (CGST + SGST)</div>
         </div>

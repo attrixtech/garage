@@ -28,8 +28,8 @@
                         <th class="px-6 py-3.5">Policy Number</th>
                         <th class="px-6 py-3.5">Vehicle Plate</th>
                         <th class="px-6 py-3.5">Surveyor</th>
-                        <th class="px-6 py-3.5">Estimated Claim (₹)</th>
-                        <th class="px-6 py-3.5">Approved Amount (₹)</th>
+                        <th class="px-6 py-3.5">Estimated Claim ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
+                        <th class="px-6 py-3.5">Approved Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</th>
                         <th class="px-6 py-3.5">Status</th>
                     </tr>
                 </thead>
@@ -52,10 +52,10 @@
                                 {{ $clm->surveyor_name ?? 'Surveyor TBD' }}
                             </td>
                             <td class="px-6 py-4 font-mono">
-                                ₹{{ number_format($clm->estimated_claim_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($clm->estimated_claim_amount, 2) }}
                             </td>
                             <td class="px-6 py-4 font-mono font-bold text-emerald-600">
-                                ₹{{ number_format($clm->approved_claim_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($clm->approved_claim_amount, 2) }}
                             </td>
                             <td class="px-6 py-4">
                                 <span class="px-2.5 py-1 text-[10px] font-bold rounded-full uppercase {{ $clm->status === 'settled' ? 'bg-emerald-100 text-emerald-800' : ($clm->status === 'approved' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800') }}">

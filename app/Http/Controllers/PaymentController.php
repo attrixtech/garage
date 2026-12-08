@@ -53,7 +53,7 @@ class PaymentController extends Controller
                 $request->notes
             );
 
-            return back()->with('success', "Payment of ₹" . number_format($payment->amount, 2) . " received successfully! Receipt #{$payment->payment_number}");
+            return back()->with('success', "Payment of " . \App\Support\CountryProfile::formatMoney($payment->amount) . " received successfully! Receipt #{$payment->payment_number}");
         } catch (Exception $e) {
             return back()->with('error', $e->getMessage());
         }

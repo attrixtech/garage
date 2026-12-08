@@ -113,7 +113,7 @@
                     <div class="grid grid-cols-2 gap-2 p-3 bg-slate-50 rounded-xl text-xs mt-4">
                         <div>
                             <span class="text-slate-400 font-medium">Hourly Charge:</span>
-                            <div class="font-mono font-bold text-slate-800 mt-0.5">₹{{ number_format($m->employee->hourly_rate ?? 0, 2) }}/hr</div>
+                            <div class="font-mono font-bold text-slate-800 mt-0.5">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($m->employee->hourly_rate ?? 0, 2) }}/hr</div>
                         </div>
                         <div>
                             <span class="text-slate-400 font-medium">Active Jobs:</span>
@@ -227,7 +227,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Email Address *</label>
-                        <input type="email" name="email" required placeholder="e.g. ramesh@thrumble.garage" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+                        <input type="email" name="email" required placeholder="e.g. {{ \App\Support\CountryProfile::demoEmail('mechanic') }}" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Password (Min 6)</label>
@@ -250,7 +250,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hourly Billing Rate (₹) *</label>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hourly Billing Rate ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="10" name="hourly_rate" required value="400" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                     </div>
                 </div>
@@ -349,7 +349,7 @@
                         <input type="text" name="designation" required x-model="editMech.designation" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hourly Billing Rate (₹) *</label>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Hourly Billing Rate ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="10" name="hourly_rate" required x-model="editMech.hourly_rate" class="w-full px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
                     </div>
                 </div>

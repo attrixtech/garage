@@ -204,7 +204,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Stock Valuation</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-emerald-600">₹{{ number_format($totalInventoryValuation, 2) }}</span>
+                        <span class="text-2xl font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalInventoryValuation, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -316,7 +316,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Today's Collections</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-emerald-600">₹{{ number_format($todayCollections, 2) }}</span>
+                        <span class="text-2xl font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($todayCollections, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -328,7 +328,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Month Invoiced Total</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-slate-900">₹{{ number_format($monthInvoicedTotal, 2) }}</span>
+                        <span class="text-2xl font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($monthInvoicedTotal, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
@@ -340,7 +340,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Outstanding Receivables</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-rose-600">₹{{ number_format($outstandingReceivables, 2) }}</span>
+                        <span class="text-2xl font-bold text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($outstandingReceivables, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
@@ -352,7 +352,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">GST Output Tax Liability</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-purple-600">₹{{ number_format($monthlyCgst + $monthlySgst + $monthlyIgst, 2) }}</span>
+                        <span class="text-2xl font-bold text-purple-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($monthlyCgst + $monthlySgst + $monthlyIgst, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
@@ -380,15 +380,15 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
                 <div class="bg-indigo-800/60 p-4 rounded-xl border border-indigo-700/60">
                     <span class="text-xs text-indigo-300 uppercase font-semibold">Intra-State CGST (9%)</span>
-                    <p class="text-xl font-black mt-1">₹{{ number_format($monthlyCgst, 2) }}</p>
+                    <p class="text-xl font-black mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($monthlyCgst, 2) }}</p>
                 </div>
                 <div class="bg-indigo-800/60 p-4 rounded-xl border border-indigo-700/60">
                     <span class="text-xs text-indigo-300 uppercase font-semibold">Intra-State SGST (9%)</span>
-                    <p class="text-xl font-black mt-1">₹{{ number_format($monthlySgst, 2) }}</p>
+                    <p class="text-xl font-black mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($monthlySgst, 2) }}</p>
                 </div>
                 <div class="bg-indigo-800/60 p-4 rounded-xl border border-indigo-700/60">
                     <span class="text-xs text-indigo-300 uppercase font-semibold">Inter-State IGST (18%)</span>
-                    <p class="text-xl font-black mt-1">₹{{ number_format($monthlyIgst, 2) }}</p>
+                    <p class="text-xl font-black mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($monthlyIgst, 2) }}</p>
                 </div>
             </div>
         </div>
@@ -410,7 +410,7 @@
                             <div class="text-[11px] text-slate-600">{{ $inv->customer->full_name ?? 'Customer' }} • {{ $inv->vehicle->registration_number ?? '' }}</div>
                         </div>
                         <div class="text-right">
-                            <span class="font-bold text-rose-600 block">Due: ₹{{ number_format($inv->balance_due, 2) }}</span>
+                            <span class="font-bold text-rose-600 block">Due: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->balance_due, 2) }}</span>
                             <a href="{{ route('payments.index') }}" class="text-[11px] text-blue-600 font-semibold hover:underline">Collect Payment</a>
                         </div>
                     </div>
@@ -433,7 +433,7 @@
                             <div class="text-[11px] text-slate-500">{{ $pmt->customer->full_name ?? '' }} • Method: <span class="uppercase font-semibold">{{ $pmt->payment_method }}</span></div>
                         </div>
                         <div class="text-right">
-                            <span class="font-bold text-emerald-600 block">+ ₹{{ number_format($pmt->amount, 2) }}</span>
+                            <span class="font-bold text-emerald-600 block">+ {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pmt->amount, 2) }}</span>
                             <a href="{{ route('payments.receipt', $pmt->id) }}" target="_blank" class="text-[11px] text-slate-500 hover:text-blue-600">Print Receipt</a>
                         </div>
                     </div>
@@ -571,7 +571,7 @@
                             <a href="{{ route('estimates.show', $est->id) }}" class="font-bold text-purple-700 hover:underline">
                                 {{ $est->estimate_number }}
                             </a>
-                            <div class="text-[11px] text-slate-500">{{ $est->customer->full_name ?? '' }} • Total: ₹{{ number_format($est->grand_total, 2) }}</div>
+                            <div class="text-[11px] text-slate-500">{{ $est->customer->full_name ?? '' }} • Total: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($est->grand_total, 2) }}</div>
                         </div>
                         <a href="{{ route('estimates.show', $est->id) }}" class="px-2.5 py-1 bg-purple-600 text-white rounded font-semibold text-[11px] hover:bg-purple-700">
                             Review & Convert
@@ -607,7 +607,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Month Revenue</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-emerald-600">₹{{ number_format($monthlyRevenue, 2) }}</span>
+                        <span class="text-2xl font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($monthlyRevenue, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -632,7 +632,7 @@
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Receivables</p>
                     <div class="flex items-baseline gap-2 mt-1">
-                        <span class="text-2xl font-bold text-rose-600">₹{{ number_format($outstandingReceivables, 2) }}</span>
+                        <span class="text-2xl font-bold text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($outstandingReceivables, 2) }}</span>
                     </div>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
